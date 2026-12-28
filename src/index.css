@@ -1,0 +1,666 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    text-shadow: none !important;
+    -webkit-text-stroke: 0px !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.02em;
+    text-shadow: none !important;
+  }
+
+  button,
+  button *,
+  a,
+  a *,
+  input,
+  select,
+  textarea {
+    text-shadow: none !important;
+    -webkit-text-stroke: 0px !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+  }
+}
+
+/* Strict Zero Text Shadow in Dark Mode */
+.dark,
+.dark *,
+.dark *::before,
+.dark *::after {
+  text-shadow: none !important;
+  -webkit-text-stroke: 0px !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Glassmorphism & Liquid Glass utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.glass-panel-dark {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Liquid Glass Cards - Razor Sharp Deep Pitch-Black Obsidian (True Deep Black #000000) */
+.liquid-glass-card {
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  position: relative;
+}
+
+/* Dynamic Specular Glow Border Highlight rotating with mouse angle */
+.liquid-glass-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    var(--card-sheen-angle, 135deg),
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(0, 200, 83, 0.22) 28%,
+    transparent 58%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.35;
+  transition: opacity 0.35s ease;
+}
+
+.liquid-glass-card:hover {
+  background: #050505;
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 1), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.liquid-glass-card:hover::before {
+  opacity: 0.8;
+}
+
+@layer components {
+  /* Small Refined Liquid Glass Buttons with Spring Physics (cubic-bezier(0.16, 1, 0.3, 1)) */
+  .liquid-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    position: relative;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease;
+    white-space: normal;
+    text-align: center;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0px !important;
+    filter: none !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+  }
+
+  /* Ensure all text and icons inside buttons are razor-sharp with ZERO text shadow, blur, or child backgrounds */
+  .liquid-btn,
+  .liquid-btn *,
+  button,
+  button *,
+  a.liquid-btn,
+  a.liquid-btn * {
+    text-shadow: none !important;
+    -webkit-text-stroke: 0px !important;
+    filter: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  .liquid-btn *,
+  button *,
+  a.liquid-btn * {
+    background-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .liquid-btn:focus,
+  .liquid-btn:active,
+  button:focus,
+  button:active {
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  .liquid-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .liquid-btn:active {
+    transform: translateY(0px) scale(0.97);
+  }
+
+  /* 1. Default Liquid Button - High Contrast Solid in Dark Mode (Eliminates alpha-compositing text fringe) */
+  .dark .liquid-btn-default,
+  .dark .liquid-btn-default *,
+  .dark a.liquid-btn-default,
+  .dark a.liquid-btn-default * {
+    color: #FFFFFF !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0px !important;
+  }
+
+  .dark .liquid-btn-default,
+  .dark a.liquid-btn-default {
+    background-color: #181B20 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #323843 !important;
+    box-shadow: none !important;
+  }
+
+  .dark .liquid-btn-default:hover,
+  .dark a.liquid-btn-default:hover {
+    background-color: #232832 !important;
+    color: #FFFFFF !important;
+    border-color: #4B5565 !important;
+  }
+
+  .dark .liquid-btn-default svg,
+  .dark a.liquid-btn-default svg {
+    stroke: #FFFFFF !important;
+  }
+
+  /* 2. Primary White Action Button - Guaranteed Crisp Contrast */
+  .dark .liquid-btn-white,
+  .dark .liquid-btn-white * {
+    color: #000000 !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0px !important;
+  }
+
+  .dark .liquid-btn-white {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1px solid #FFFFFF !important;
+    box-shadow: none !important;
+  }
+
+  .dark .liquid-btn-white:hover {
+    background-color: #F8FAFC !important;
+    color: #000000 !important;
+    transform: translateY(-1px);
+  }
+
+  .dark .liquid-btn-white svg {
+    stroke: #000000 !important;
+  }
+
+  /* 3. Primary Brand Accent Button */
+  .dark .liquid-btn-primary,
+  .dark .liquid-btn-primary * {
+    text-shadow: none !important;
+    -webkit-text-stroke: 0px !important;
+  }
+
+  .dark .liquid-btn-primary {
+    background: rgba(0, 200, 83, 0.15) !important;
+    color: #00C853 !important;
+    border: 1px solid rgba(0, 200, 83, 0.4) !important;
+    box-shadow: none !important;
+  }
+
+  .dark .liquid-btn-primary:hover {
+    background: rgba(0, 200, 83, 0.25) !important;
+    border-color: rgba(0, 200, 83, 0.7) !important;
+    color: #10B981 !important;
+  }
+
+  .dark .liquid-btn-primary svg {
+    stroke: currentColor;
+  }
+}
+
+/* Floating Glass Header & Capsule Utility - PEAK LIQUID GLASSMORPHISM */
+.liquid-glass {
+  background: rgba(8, 12, 20, 0.68) !important;
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 
+    0 16px 36px -4px rgba(0, 0, 0, 0.7),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.5) !important;
+  position: relative;
+}
+
+.liquid-glass-border {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(0, 200, 83, 0.2), rgba(255, 255, 255, 0.08));
+  padding: 1px;
+}
+
+/* Light Theme Adaptations - Razor Sharp Contrast */
+.light .liquid-glass-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 8px 25px -4px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.light .liquid-glass-card::before {
+  display: none;
+}
+
+.light .liquid-glass-card:hover {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  box-shadow: 0 14px 35px -6px rgba(15, 23, 42, 0.1);
+  transform: translateY(-2px);
+}
+
+.light .liquid-glass {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 
+    0 12px 32px -4px rgba(15, 23, 42, 0.08),
+    0 4px 12px -2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px 0 rgba(15, 23, 42, 0.03) !important;
+}
+
+/* Light Mode Buttons - Guaranteed Crisp Visibility & Zero Child Background Flickers */
+.light .liquid-btn-default,
+.light a.liquid-btn-default {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+  border: 1px solid #CBD5E1 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+}
+
+.light .liquid-btn-default *,
+.light a.liquid-btn-default * {
+  color: #0F172A !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.light .liquid-btn-default:hover,
+.light a.liquid-btn-default:hover {
+  background-color: #E2E8F0 !important;
+  color: #000000 !important;
+  border-color: #94A3B8 !important;
+}
+
+.light .liquid-btn-default:active,
+.light a.liquid-btn-default:active {
+  background-color: #CBD5E1 !important;
+  color: #000000 !important;
+  transform: translateY(0px) scale(0.97);
+}
+
+.light .liquid-btn-default svg,
+.light a.liquid-btn-default svg {
+  stroke: #0F172A !important;
+}
+
+/* Primary Action Buttons in Light Mode (.liquid-btn-white): High Contrast Solid Slate/Black with Zero White Fringe */
+.light .liquid-btn-white,
+.light button.liquid-btn-white,
+.light a.liquid-btn-white {
+  background-color: #0F172A !important;
+  color: #FFFFFF !important;
+  border: 1px solid #0F172A !important;
+  box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.16) !important;
+}
+
+.light .liquid-btn-white *,
+.light button.liquid-btn-white *,
+.light a.liquid-btn-white * {
+  color: #FFFFFF !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.light .liquid-btn-white svg,
+.light button.liquid-btn-white svg,
+.light a.liquid-btn-white svg {
+  stroke: #FFFFFF !important;
+}
+
+.light .liquid-btn-white:hover,
+.light button.liquid-btn-white:hover,
+.light a.liquid-btn-white:hover {
+  background-color: #1E293B !important;
+  border-color: #1E293B !important;
+  color: #FFFFFF !important;
+}
+
+.light .liquid-btn-white:active,
+.light button.liquid-btn-white:active,
+.light a.liquid-btn-white:active {
+  background-color: #020617 !important;
+  border-color: #020617 !important;
+  color: #FFFFFF !important;
+  transform: translateY(0px) scale(0.97);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12) !important;
+}
+
+.light .liquid-btn-primary,
+.light a.liquid-btn-primary {
+  background-color: #ECFDF5 !important;
+  color: #047857 !important;
+  border: 1px solid #A7F3D0 !important;
+}
+
+.light .liquid-btn-primary *,
+.light a.liquid-btn-primary * {
+  color: #047857 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.light .liquid-btn-primary:hover,
+.light a.liquid-btn-primary:hover {
+  background-color: #D1FAE5 !important;
+  border-color: #6EE7B7 !important;
+}
+
+.light .liquid-btn-primary svg,
+.light a.liquid-btn-primary svg {
+  stroke: #047857 !important;
+}
+
+/* Guaranteed High-Contrast Protection for buttons inside dark modals (ONLY in dark mode) */
+.dark [class*="bg-black"] .liquid-btn-default,
+.dark [class*="bg-black"] .liquid-btn-default *,
+.dark [class*="bg-[#0"] .liquid-btn-default,
+.dark [class*="bg-[#0"] .liquid-btn-default *,
+.dark [class*="bg-[#1"] .liquid-btn-default,
+.dark [class*="bg-[#1"] .liquid-btn-default * {
+  color: #FFFFFF !important;
+  background-color: #181B20 !important;
+  border-color: #323843 !important;
+  box-shadow: none !important;
+}
+
+.dark [class*="bg-black"] .liquid-btn-default svg,
+.dark [class*="bg-[#0"] .liquid-btn-default svg,
+.dark [class*="bg-[#1"] .liquid-btn-default svg {
+  stroke: #FFFFFF !important;
+}
+
+.dark [class*="bg-black"] .liquid-btn-white,
+.dark [class*="bg-black"] .liquid-btn-white *,
+.dark [class*="bg-[#0"] .liquid-btn-white,
+.dark [class*="bg-[#0"] .liquid-btn-white *,
+.dark [class*="bg-[#1"] .liquid-btn-white,
+.dark [class*="bg-[#1"] .liquid-btn-white * {
+  color: #000000 !important;
+  background-color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.dark [class*="bg-black"] .liquid-btn-white svg,
+.dark [class*="bg-[#0"] .liquid-btn-white svg,
+.dark [class*="bg-[#1"] .liquid-btn-white svg {
+  stroke: #000000 !important;
+}
+
+/* Animations */
+@keyframes floatGentle {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* Card gradient mesh */
+.bg-mesh-green {
+  background-color: #000000;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(255, 255, 255, 0.04) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(0, 200, 83, 0.08) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(10, 10, 10, 0.95) 0px, transparent 60%);
+}
+
+.light .bg-mesh-green {
+  background-color: #FAFAFA;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(0, 0, 0, 0.03) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(0, 200, 83, 0.05) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(250, 250, 250, 0.95) 0px, transparent 60%);
+}
+
+/* Print styles for Receipt & ID Card */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .printable-area,
+  .printable-area * {
+    visibility: visible;
+  }
+
+  .printable-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    box-shadow: none !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ================= MOTION DESIGN & KINETIC UTILITIES ================= */
+
+/* 1. 3D Card Flipping & Depth Perspective */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* 2. Holographic Card Iridescent Sheen */
+.holo-sheen {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.08) 25%,
+    rgba(0, 200, 83, 0.15) 50%,
+    rgba(147, 51, 234, 0.12) 70%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 200%;
+  pointer-events: none;
+}
+
+/* 3. Official Receipt Rubber Stamp Impact Motion: scale(1.3) pop -> scale(1) */
+@keyframes stampDrop {
+  0% {
+    opacity: 0;
+    transform: scale(1.35) rotate(-16deg);
+    filter: drop-shadow(0 14px 20px rgba(0, 200, 83, 0.45));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(0.96) rotate(-4deg);
+    filter: drop-shadow(0 2px 5px rgba(0, 200, 83, 0.25));
+  }
+  75% {
+    transform: scale(1.03) rotate(-7deg);
+  }
+  100% {
+    opacity: 0.95;
+    transform: scale(1) rotate(-6deg);
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.15));
+  }
+}
+
+.animate-stamp-drop {
+  animation: stampDrop 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 4. Liquid Glass Border Shimmer Flow */
+@keyframes liquidBorderShine {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-border-shine {
+  background-size: 300% 300%;
+  animation: liquidBorderShine 6s ease infinite;
+}
+
+/* 5. Smooth spring scale on tap for mobile / desktop interactive elements */
+.tap-spring {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tap-spring:active {
+  transform: scale(0.96);
+}
+
+/* 6. True 3D Card Flipping Mechanics with Z-space lift and scale */
+@keyframes cardFlipToBack {
+  0% {
+    transform: rotateY(0deg) translateZ(0px) scale(1);
+    box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.85);
+  }
+  50% {
+    transform: rotateY(90deg) translateZ(90px) scale(1.08);
+    box-shadow: 0 45px 90px -15px rgba(0, 0, 0, 0.95), 0 0 40px rgba(0, 200, 83, 0.3);
+  }
+  100% {
+    transform: rotateY(180deg) translateZ(0px) scale(1);
+    box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.85);
+  }
+}
+
+@keyframes cardFlipToFront {
+  0% {
+    transform: rotateY(180deg) translateZ(0px) scale(1);
+    box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.85);
+  }
+  50% {
+    transform: rotateY(90deg) translateZ(90px) scale(1.08);
+    box-shadow: 0 45px 90px -15px rgba(0, 0, 0, 0.95), 0 0 40px rgba(0, 200, 83, 0.3);
+  }
+  100% {
+    transform: rotateY(0deg) translateZ(0px) scale(1);
+    box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.85);
+  }
+}
+
+.animate-card-flip-back {
+  animation: cardFlipToBack 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.animate-card-flip-front {
+  animation: cardFlipToFront 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
