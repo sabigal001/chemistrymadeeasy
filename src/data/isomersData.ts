@@ -1,134 +1,247 @@
-import type { IsomerPairModel } from '../types/chemistry';
+import type { IsomerCategoryModel } from '../types';
 
-export const ISOMERS_DATA: IsomerPairModel[] = [
+export const ISOMERS_DATA: IsomerCategoryModel[] = [
   {
-    id: 'isomer-chain-c4h10',
+    id: 'chain-isomerism',
     type: 'Chain',
+    title: 'Chain Isomerism',
+    subtitle: 'Same formula, different carbon skeleton branching',
     molecularFormula: 'C₄H₁₀',
-    title: 'Chain Isomerism in Butane',
-    conceptSummary: 'Chain isomers have the EXACT same molecular formula (C₄H₁₀) but different carbon skeleton branching arrangements.',
-    whyAreTheyIsomers: 'Both molecules have exactly 4 Carbon atoms and 10 Hydrogen atoms (C₄H₁₀). However, in butane they are hooked up in one unbranched continuous line, while in 2-methylpropane three carbons form a chain with the fourth carbon branching off the middle carbon.',
-    keyDifferentiatingRule: 'Chain isomers differ in the length of their longest parent chain (4 carbons vs 3 carbons), leading to different physical properties like boiling point.',
+    conceptSummary:
+      'Chain isomers share the exact same molecular formula (C₄H₁₀), but their carbon backbones are connected differently—linear vs branched.',
+    whyAreTheyIsomers:
+      'Both molecules contain exactly 4 carbons and 10 hydrogens. In butane, all 4 carbons form one continuous chain; in 2-methylpropane, 3 carbons form the parent chain with the 4th carbon attached as a methyl branch.',
+    keyRule:
+      'Look at the longest continuous carbon chain length. Different parent chain lengths with the same formula = chain isomers.',
+    educationalInsight:
+      'Branching lowers boiling points in alkanes because rounder, branched molecules have less surface contact area for London dispersion forces.',
+    differences: [
+      { aspect: 'Parent chain length', a: '4 carbons (butane)', b: '3 carbons (propane)' },
+      { aspect: 'Branching', a: 'Unbranched straight chain', b: 'One methyl branch at C-2' },
+      { aspect: 'Boiling point', a: '−0.5 °C (higher)', b: '−11.7 °C (lower)' },
+    ],
     compoundA: {
-      name: 'butane (n-butane)',
+      name: 'butane',
       condensed: 'CH₃–CH₂–CH₂–CH₃',
-      structuralType: 'Straight continuous chain (4 carbons)',
-      boilingPoint: '-0.5 °C',
-      notes: 'Linear rod-like shape allows molecules to pack closely together, creating stronger London dispersion forces and a higher boiling point.',
-      diagramType: 'chain'
+      structuralType: 'Straight continuous 4-carbon chain',
+      boilingPoint: '−0.5 °C',
+      polarity: 'Non-polar',
+      notes: 'Extended shape packs more closely, giving stronger intermolecular dispersion forces.',
+      diagramKey: 'butane',
     },
     compoundB: {
-      name: '2-methylpropane (isobutane)',
+      name: '2-methylpropane',
       condensed: 'CH₃–CH(CH₃)–CH₃',
-      structuralType: 'Branched chain (3-carbon parent + methyl branch)',
-      boilingPoint: '-11.7 °C',
-      notes: 'Branched, ball-like spherical shape reduces surface contact area between molecules, resulting in weaker intermolecular forces and a lower boiling point.',
-      diagramType: 'branched'
+      structuralType: 'Branched 3-carbon chain + methyl group',
+      boilingPoint: '−11.7 °C',
+      polarity: 'Non-polar',
+      notes: 'More compact spherical shape reduces contact area between neighbouring molecules.',
+      diagramKey: 'isobutane',
     },
-    educationalInsight: 'Branching always decreases the boiling point of alkane chain isomers because it reduces the surface area available for London dispersion forces!'
+    checkQuestion: {
+      question: 'Why does 2-methylpropane have a lower boiling point than butane?',
+      options: [
+        'It has fewer carbon atoms than butane',
+        'Branching lowers surface contact area, weakening London dispersion forces',
+        'It contains hydrogen bonding',
+      ],
+      correctIndex: 1,
+      explanation:
+        'Both molecules have formula C₄H₁₀, so both have the same mass. Branching reduces surface area contact, weakening dispersion forces and lowering the boiling point.',
+    },
   },
   {
-    id: 'isomer-position-c3h8o',
+    id: 'position-isomerism',
     type: 'Position',
+    title: 'Position Isomerism',
+    subtitle: 'Same skeleton and group, different locant number',
     molecularFormula: 'C₃H₈O',
-    title: 'Position Isomerism in Propanol',
-    conceptSummary: 'Position isomers have the same carbon skeleton and same functional group, but the functional group is attached to a DIFFERENT carbon position.',
-    whyAreTheyIsomers: 'Both compounds have formula C₃H₈O and are aliphatic alcohols with a 3-carbon parent chain. However, propan-1-ol has the –OH group on the end carbon (Carbon 1), while propan-2-ol has the –OH group on the central carbon (Carbon 2).',
-    keyDifferentiatingRule: 'The locant number of the functional group changes (1 vs 2), altering whether the alcohol is primary (1°) or secondary (2°).',
+    conceptSummary:
+      'Position isomers share the same carbon backbone and the exact same functional group, but the group sits on a different carbon atom.',
+    whyAreTheyIsomers:
+      'Both propan-1-ol and propan-2-ol have formula C₃H₈O and a 3-carbon chain with an –OH group. Moving the –OH from C-1 (end) to C-2 (middle) changes it from a primary (1°) to a secondary (2°) alcohol.',
+    keyRule:
+      'Same parent chain length + same functional group + different locant number = position isomers.',
+    educationalInsight:
+      'Changing the –OH position changes oxidation products: primary alcohols oxidize to aldehydes/acids, while secondary alcohols oxidize to ketones.',
+    differences: [
+      { aspect: '–OH locant', a: 'Carbon 1 (terminal)', b: 'Carbon 2 (internal)' },
+      { aspect: 'Classification', a: 'Primary (1°) alcohol', b: 'Secondary (2°) alcohol' },
+      { aspect: 'Oxidation product', a: 'Propanal → propanoic acid', b: 'Propanone (ketone)' },
+    ],
     compoundA: {
-      name: 'propan-1-ol (1-propanol)',
+      name: 'propan-1-ol',
       condensed: 'CH₃–CH₂–CH₂–OH',
-      structuralType: 'Primary (1°) Alcohol: –OH on terminal carbon 1',
+      structuralType: 'Primary (1°) alcohol',
       boilingPoint: '97.2 °C',
-      notes: 'Primary alcohol: readily oxidized to propanal (aldehyde) and then to propanoic acid (carboxylic acid).',
-      diagramType: 'chain'
+      polarity: 'Polar (H-bonding)',
+      notes: 'Terminal –OH group allows stronger intermolecular packing and hydrogen bonding.',
+      diagramKey: 'propan-1-ol',
     },
     compoundB: {
-      name: 'propan-2-ol (isopropanol / rubbing alcohol)',
+      name: 'propan-2-ol',
       condensed: 'CH₃–CH(OH)–CH₃',
-      structuralType: 'Secondary (2°) Alcohol: –OH on middle carbon 2',
+      structuralType: 'Secondary (2°) alcohol',
       boilingPoint: '82.6 °C',
-      notes: 'Secondary alcohol: oxidizes to propanone (acetone, a ketone) and cannot be oxidized further without breaking C–C bonds.',
-      diagramType: 'branched'
+      polarity: 'Polar (H-bonding)',
+      notes: 'Internal –OH is more sterically shielded by two flanking methyl groups.',
+      diagramKey: 'propan-2-ol',
     },
-    educationalInsight: 'Position isomers have very similar chemical properties because they have the same functional group, but their reaction products (e.g. oxidation products) differ!'
+    checkQuestion: {
+      question: 'Which property changes when –OH moves from C-1 to C-2 in propanol?',
+      options: [
+        'Its molecular formula changes',
+        'Its functional group changes to an ether',
+        'It changes from a primary (1°) to a secondary (2°) alcohol',
+      ],
+      correctIndex: 2,
+      explanation:
+        'Moving –OH from C-1 to C-2 preserves both formula (C₃H₈O) and the alcohol group, but changes its carbon classification and oxidation product.',
+    },
   },
   {
-    id: 'isomer-functional-c2h6o',
+    id: 'functional-group-isomerism',
     type: 'Functional Group',
+    title: 'Functional Group Isomerism',
+    subtitle: 'Same formula, completely different chemical families',
     molecularFormula: 'C₂H₆O',
-    title: 'Functional-Group Isomerism: Alcohol vs Ether',
-    conceptSummary: 'Functional group isomers have the same molecular formula but belong to completely DIFFERENT homologous series with different functional groups.',
-    whyAreTheyIsomers: 'Both ethanol and methoxymethane contain 2 Carbons, 6 Hydrogens, and 1 Oxygen (C₂H₆O). Yet ethanol is an alcohol with an –OH group, while methoxymethane is an ether with a –C–O–C– linkage!',
-    keyDifferentiatingRule: 'Look for different functional groups: an alcohol (R–OH) versus an ether (R–O–R\'). They have dramatically different chemical and physical properties.',
+    conceptSummary:
+      'Functional group isomers share a molecular formula but belong to completely different homologous series with distinct reactions and physical states.',
+    whyAreTheyIsomers:
+      'Ethanol (CH₃CH₂OH) and methoxymethane (CH₃OCH₃) both have 2 carbons, 6 hydrogens, and 1 oxygen. Ethanol has an –OH hydroxyl group, while methoxymethane has an internal C–O–C ether linkage.',
+    keyRule:
+      'Classic pairs: alcohol ↔ ether (CₙH₂ₙ₊₂O), aldehyde ↔ ketone (CₙH₂ₙO), carboxylic acid ↔ ester (CₙH₂ₙO₂).',
+    educationalInsight:
+      'Because ethanol forms strong O–H···O hydrogen bonds, it is a liquid at room temperature (bp 78.3 °C), while methoxymethane is a gas (bp −24.0 °C).',
+    differences: [
+      { aspect: 'Functional group', a: 'Hydroxyl (–OH)', b: 'Ether linkage (C–O–C)' },
+      { aspect: 'State at 25 °C', a: 'Liquid (bp 78.3 °C)', b: 'Gas (bp −24.0 °C)' },
+      { aspect: 'Reaction with Na', a: 'Evolves H₂ gas', b: 'No reaction' },
+    ],
     compoundA: {
       name: 'ethanol',
       condensed: 'CH₃–CH₂–OH',
-      structuralType: 'Alcohol: contains –OH hydroxyl group',
-      boilingPoint: '78.3 °C (Liquid at room temp)',
-      notes: 'Contains polar O–H bond capable of strong intermolecular HYDROGEN BONDING. Reacts vigorously with sodium metal to release hydrogen gas (H₂).',
-      diagramType: 'chain'
+      structuralType: 'Alcohol (homologous series: alkanols)',
+      boilingPoint: '78.3 °C',
+      polarity: 'Strongly polar (H-bond donor & acceptor)',
+      notes: 'O–H bond enables hydrogen bonding between molecules and reacts vigorously with sodium.',
+      diagramKey: 'ethanol',
     },
     compoundB: {
-      name: 'methoxymethane (dimethyl ether)',
+      name: 'methoxymethane',
       condensed: 'CH₃–O–CH₃',
-      structuralType: 'Ether: oxygen sandwiched between two alkyl groups (C–O–C)',
-      boilingPoint: '-24.0 °C (Gas at room temp)',
-      notes: 'No hydrogen attached directly to oxygen, so it CANNOT form intermolecular hydrogen bonds with itself. Does NOT react with sodium metal!',
-      diagramType: 'chain'
+      structuralType: 'Ether (C–O–C oxygen bridge)',
+      boilingPoint: '−24.0 °C',
+      polarity: 'Weakly polar (no O–H bond)',
+      notes: 'Cannot donate hydrogen bonds to itself, so its boiling point is over 100 °C lower.',
+      diagramKey: 'methoxymethane',
     },
-    educationalInsight: 'JAMB / WAEC Classic Question: "Which pair of compounds are functional isomers?" Pair 1: Alcohol and Ether (CnH2n+2O). Pair 2: Aldehyde and Ketone (CnH2nO). Pair 3: Carboxylic Acid and Ester (CnH2nO2)!'
+    checkQuestion: {
+      question: 'Why is ethanol a liquid while methoxymethane is a gas at room temperature?',
+      options: [
+        'Ethanol has a higher molar mass',
+        'Ethanol forms intermolecular hydrogen bonds through its –OH group',
+        'Methoxymethane contains double bonds',
+      ],
+      correctIndex: 1,
+      explanation:
+        'Both have identical molar mass (46 g/mol). Ethanol has an O–H bond that forms strong hydrogen bonds, dramatically raising its boiling point.',
+    },
   },
   {
-    id: 'isomer-geometric-cis-trans',
-    type: 'Geometric (Cis/Trans & E/Z)',
+    id: 'geometrical-isomerism',
+    type: 'Geometrical',
+    title: 'Geometrical Isomerism (Cis/Trans & E/Z)',
+    subtitle: 'Restricted rotation around a rigid C=C double bond',
     molecularFormula: 'C₄H₈',
-    title: 'Geometrical Stereoisomerism in But-2-ene',
-    conceptSummary: 'Molecules with the same bond connectivity but different spatial arrangements around a rigid double bond that CANNOT freely rotate.',
-    whyAreTheyIsomers: 'Because the carbon-carbon double bond (C=C) has a pi bond above and below the plane, rotation around it is restricted at room temperature. In cis-but-2-ene both methyl groups point to the SAME side, while in trans-but-2-ene they point to OPPOSITE sides.',
-    keyDifferentiatingRule: 'Requirement 1: Restricted rotation (C=C double bond or ring). Requirement 2: Each double-bonded carbon must have TWO DIFFERENT groups attached to it (e.g. –H and –CH₃).',
+    conceptSummary:
+      'Geometrical (diastereomeric) isomers have identical atom connectivity, but groups sit in fixed positions on the same or opposite sides of a rigid double bond.',
+    whyAreTheyIsomers:
+      'The pi (π) bond in C=C prevents free rotation at room temperature. In cis-but-2-ene ((Z)-but-2-ene), both –CH₃ groups sit on the same side. In trans-but-2-ene ((E)-but-2-ene), they sit across from each other.',
+    keyRule:
+      'Two requirements: (1) restricted rotation (e.g. C=C) AND (2) two DIFFERENT groups attached to each double-bonded carbon.',
+    educationalInsight:
+      'Use E/Z (Cahn–Ingold–Prelog priority) for general alkenes: Z = Zusammen (higher-priority groups on the same side), E = Entgegen (opposite sides).',
+    differences: [
+      { aspect: 'Methyl orientation', a: 'Same side (cis / Z)', b: 'Opposite sides (trans / E)' },
+      { aspect: 'Molecular polarity', a: 'Polar (dipoles reinforce)', b: 'Non-polar (dipoles cancel)' },
+      { aspect: 'Boiling point / Melting point', a: 'bp 3.7 °C / mp −139 °C', b: 'bp 0.9 °C / mp −106 °C' },
+    ],
     compoundA: {
-      name: 'cis-but-2-ene ( (Z)-but-2-ene )',
-      condensed: 'CH₃–CH = CH–CH₃ (Same side / Cis)',
-      structuralType: 'Cis (Latin "on this side"): both –CH₃ groups on the same side of the double bond',
+      name: 'cis-but-2-ene  [(Z)-but-2-ene]',
+      condensed: 'CH₃(H)C=C(H)CH₃  (same side)',
+      structuralType: 'Cis / Z diastereomer',
       boilingPoint: '3.7 °C',
-      notes: 'Has a net dipole moment (polar molecule) because both polar C–C dipoles reinforce each other upwards, giving it a higher boiling point.',
-      diagramType: 'cis'
+      meltingPoint: '−139 °C',
+      polarity: 'Polar net dipole',
+      notes: 'Both –CH₃ groups sit on the top side of the double bond axis, reinforcing polarity.',
+      diagramKey: 'cis-but-2-ene',
     },
     compoundB: {
-      name: 'trans-but-2-ene ( (E)-but-2-ene )',
-      condensed: 'CH₃–CH = CH–CH₃ (Opposite sides / Trans)',
-      structuralType: 'Trans (Latin "across"): –CH₃ groups on opposite diagonal sides of the double bond',
+      name: 'trans-but-2-ene  [(E)-but-2-ene]',
+      condensed: 'CH₃(H)C=C(CH₃)H  (opposite sides)',
+      structuralType: 'Trans / E diastereomer',
       boilingPoint: '0.9 °C',
-      notes: 'Symmetrical: bond dipoles cancel out (non-polar molecule, dipole moment = 0). However, it packs better into crystal lattices, giving a HIGHER melting point!',
-      diagramType: 'trans'
+      meltingPoint: '−106 °C',
+      polarity: 'Non-polar (symmetric)',
+      notes: 'Symmetric arrangement cancels dipoles (lower bp) but packs better into a solid crystal (higher mp).',
+      diagramKey: 'trans-but-2-ene',
     },
-    educationalInsight: 'E/Z System (Advanced): Used when 3 or 4 different groups are on the double bond using Cahn-Ingold-Prelog (CIP) priority. Z = "Zusammen" (together/same side, like cis). E = "Entgegen" (opposite side, like trans). Remember: "Z" on ze Zame Zide!'
+    checkQuestion: {
+      question: 'Which alkene CANNOT exhibit cis/trans (geometrical) isomerism?',
+      options: ['but-2-ene', 'pent-2-ene', 'but-1-ene'],
+      correctIndex: 2,
+      explanation:
+        'In but-1-ene (CH₂=CH–CH₂CH₃), C-1 carries two identical hydrogen atoms, violating the requirement that each C=C carbon must carry two different groups.',
+    },
   },
   {
-    id: 'isomer-optical-enantiomers',
-    type: 'Optical (Enantiomers)',
+    id: 'optical-isomerism',
+    type: 'Optical',
+    title: 'Optical Isomerism (Enantiomers)',
+    subtitle: 'Non-superimposable mirror images around a chiral centre',
     molecularFormula: 'C₄H₉Cl',
-    title: 'Optical Isomerism & Chiral Centres',
-    conceptSummary: 'Molecules that are non-superimposable mirror images of each other, rotating plane-polarized light in opposite directions (+/- or d/l).',
-    whyAreTheyIsomers: 'A carbon atom bonded to FOUR ENTIRELY DIFFERENT atoms or groups is called an ASYMMETRIC or CHIRAL carbon. In 2-chlorobutane, Carbon 2 is bonded to: (1) –H, (2) –Cl, (3) –CH₃, and (4) –CH₂CH₃. Because all 4 groups are different, the molecule lacks a plane of symmetry.',
-    keyDifferentiatingRule: 'Enantiomers have identical physical properties (same boiling point, melting point, density) except they rotate plane-polarized light in opposite directions (+ and -) and react differently with other chiral biological molecules (e.g. enzymes).',
+    conceptSummary:
+      'Enantiomers are stereoisomers that are exact mirror images of each other but cannot be laid flat on top of one another—just like your left and right hands.',
+    whyAreTheyIsomers:
+      'In 2-chlorobutane, Carbon 2 is bonded to four DIFFERENT groups: –H, –Cl, –CH₃, and –CH₂CH₃. That makes C-2 a chiral (asymmetric) centre producing two distinct 3D configurations: (S) and (R).',
+    keyRule:
+      'Spot a carbon bonded to 4 completely different atoms/groups (C*). Enantiomers rotate plane-polarized light equally in opposite directions.',
+    educationalInsight:
+      'An equal 50:50 mixture of (R) and (S) enantiomers is called a racemic mixture (racemate) and shows zero net optical rotation.',
+    differences: [
+      { aspect: '3D configuration at C-2', a: '(S)-configuration', b: '(R)-configuration (mirror image)' },
+      { aspect: 'Boiling point', a: '68 °C (identical)', b: '68 °C (identical)' },
+      { aspect: 'Plane-polarized light', a: 'Rotates one direction', b: 'Rotates opposite direction' },
+    ],
     compoundA: {
       name: '(S)-2-chlorobutane',
       condensed: 'CH₃–C*H(Cl)–CH₂–CH₃',
-      structuralType: 'Chiral center at C-2: Left-handed spatial configuration',
+      structuralType: 'Chiral enantiomer (non-superimposable)',
       boilingPoint: '68 °C',
-      notes: 'Non-superimposable on its mirror image, just like your left hand cannot be superimposed on your right hand with palms facing the same direction!',
-      diagramType: 'chiral'
+      polarity: 'Polar',
+      notes: 'Solid wedge = bond pointing toward you; dashed wedge = bond pointing away from you.',
+      diagramKey: 's-2-chlorobutane',
     },
     compoundB: {
       name: '(R)-2-chlorobutane',
       condensed: 'CH₃–C*H(Cl)–CH₂–CH₃',
-      structuralType: 'Chiral center at C-2: Right-handed spatial configuration',
+      structuralType: 'Mirror-image enantiomer',
       boilingPoint: '68 °C',
-      notes: 'Mirror image enantiomer. An equimolar 50:50 mixture of both enantiomers is called a RACEMIC MIXTURE (racemate), which is optically inactive because the opposing rotations cancel out.',
-      diagramType: 'chiral'
+      polarity: 'Polar',
+      notes: 'Reflects (S)-2-chlorobutane across the dashed mirror plane; cannot be superimposed by rotation.',
+      diagramKey: 'r-2-chlorobutane',
     },
-    educationalInsight: 'Quick Exam Check for Optical Activity: Look for a carbon attached to 4 different groups (–H, –OH, –COOH, –CH₃, etc.). If found, the compound is chiral and shows optical isomerism!'
-  }
+    checkQuestion: {
+      question: 'Which feature makes a carbon atom a chiral centre?',
+      options: [
+        'It forms a double bond to oxygen',
+        'It is bonded to four different atoms or groups',
+        'It is part of a benzene ring',
+      ],
+      correctIndex: 1,
+      explanation:
+        'A tetrahedral (sp³) carbon bonded to four distinct substituents lacks a plane of symmetry and generates a pair of non-superimposable mirror images (enantiomers).',
+    },
+  },
 ];

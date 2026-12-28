@@ -2,81 +2,94 @@
 export default {
   darkMode: 'class',
   content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    './index.html',
+    './src/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
     extend: {
       colors: {
-        brand: {
-          50: '#E8F8EE',
-          100: '#D4F6E2',
-          200: '#A7ECC4',
-          300: '#6EE09F',
-          400: '#32CD7A',
-          500: '#00C853', // Primary vibrant green
-          600: '#00A844',
-          700: '#008536',
-          800: '#00662A',
-          900: '#00471D',
-          dark: '#0A0A0A', // Deep obsidian black
-          darker: '#000000', // True pitch black
-          surface: '#121212', // Sleek card surface
-          card: '#181818',
+        midnight: '#101521',
+        'midnight-soft': '#161C2E',
+        'midnight-card': '#1A2136',
+        indigo: {
+          DEFAULT: '#252D50',
+          900: '#1B213B',
+          800: '#252D50',
+          700: '#313B66',
+          600: '#3F4C82',
         },
-        accent: {
-          gold: '#FFB800',
-          orange: '#FF6B00',
-          blue: '#2563EB',
-          purple: '#7C3AED',
-          rose: '#F43F5E',
-        }
+        violet: {
+          DEFAULT: '#7967FF',
+          hover: '#6955F5',
+          soft: '#EEEBFF',
+          muted: '#A69BFF',
+        },
+        cyan: {
+          DEFAULT: '#53D8E8',
+          deep: '#1CA9BC',
+          soft: '#E8FAFC',
+        },
+        surface: {
+          DEFAULT: '#F7F7FA',
+          pure: '#FFFFFF',
+          muted: '#EFEFF5',
+        },
+        slatec: {
+          DEFAULT: '#8991A5',
+          dark: '#525A6E',
+          light: '#B7BDCC',
+        },
+        success: {
+          DEFAULT: '#38B982',
+          soft: '#E9F8F1',
+        },
+        danger: {
+          DEFAULT: '#EF6464',
+          soft: '#FDECEC',
+        },
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-        display: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'],
+        sans: ['Inter', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        display: ['Manrope', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        body: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       boxShadow: {
-        'chowdeck': '0 20px 40px -15px rgba(0, 200, 83, 0.18)',
-        'chowdeck-dark': '0 25px 50px -12px rgba(10, 37, 64, 0.25)',
-        'glow': '0 0 30px rgba(0, 200, 83, 0.35)',
-        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.08)',
-      },
-      borderRadius: {
-        '3xl': '1.5rem',
-        '4xl': '2rem',
-        '5xl': '2.5rem',
-      },
-      animation: {
-        'float': 'float 4s ease-in-out infinite',
-        'pulse-subtle': 'pulseSubtle 2.5s ease-in-out infinite',
-        'gradient': 'gradient 8s ease infinite',
-        'slide-up': 'slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-        'slide-down': 'slideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+        'card': '0 1px 2px rgba(16, 21, 33, 0.04), 0 8px 24px -12px rgba(16, 21, 33, 0.08)',
+        'card-hover': '0 4px 12px rgba(16, 21, 33, 0.06), 0 18px 40px -16px rgba(37, 45, 80, 0.16)',
+        'violet-glow': '0 10px 30px -10px rgba(121, 103, 255, 0.45)',
+        'dark-card': '0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 16px 36px -18px rgba(0, 0, 0, 0.65)',
       },
       keyframes: {
-        float: {
+        fadeIn: {
+          '0%': { opacity: '0', transform: 'translateY(8px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        slideInRight: {
+          '0%': { opacity: '0', transform: 'translateX(24px)' },
+          '100%': { opacity: '1', transform: 'translateX(0)' },
+        },
+        floatSlow: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-8px)' },
+          '50%': { transform: 'translateY(-10px)' },
         },
-        pulseSubtle: {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.8' },
+        pulseRing: {
+          '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
+          '50%': { opacity: '0.85', transform: 'scale(1.03)' },
         },
-        gradient: {
+        gradientShift: {
           '0%, 100%': { backgroundPosition: '0% 50%' },
           '50%': { backgroundPosition: '100% 50%' },
         },
-        slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(12px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        slideDown: {
-          '0%': { opacity: '0', transform: 'translateY(-16px) scale(0.96)' },
-          '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
-        }
-      }
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'slide-in-right': 'slideInRight 0.32s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'float-slow': 'floatSlow 7s ease-in-out infinite',
+        'pulse-ring': 'pulseRing 4s ease-in-out infinite',
+        'gradient-shift': 'gradientShift 6s ease infinite',
+      },
     },
   },
   plugins: [],
-}
+};

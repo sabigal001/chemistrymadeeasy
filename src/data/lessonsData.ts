@@ -1,419 +1,726 @@
-import type { Lesson } from '../types/chemistry';
+import type { LessonItem } from '../types';
 
-export const LESSONS_DATA: Lesson[] = [
+export const LESSONS_DATA: LessonItem[] = [
   {
-    id: 'lesson-1-chain',
-    topicId: 'chain_identification',
-    title: 'Finding the Longest Carbon Chain',
-    category: 'Fundamentals',
+    id: 'lesson-1-intro',
+    number: 1,
+    slug: 'introduction-organic-nomenclature',
+    topicId: 'intro_nomenclature',
+    title: 'Introduction to Organic Chemistry Nomenclature',
+    category: 'Foundations',
     difficulty: 'Beginner',
-    duration: '4 min',
-    summary: 'The foundation of all IUPAC naming: spotting the unbroken path with the most carbon atoms.',
-    explanation: `Before you name any organic molecule, you must find its backbone—called the **parent chain**. 
-    
-A common mistake students make is reading left-to-right only in a straight horizontal line. But carbon chains can bend, twist, or turn corners! 
-
-**The Rule:** Count every continuous path of connected carbon atoms without lifting your pencil or doubling back over a bond. The path with the highest number of carbons wins as the parent chain.`,
-    keyRule: 'The parent chain is the LONGEST CONTINUOUS unbroken carbon chain containing the highest priority functional group or multiple bonds.',
-    whyExplanation: 'Why do we need the longest chain? In chemistry, naming is systematic so every chemist in the world draws the exact same structure from a single name. Having one standardized longest chain prevents naming ambiguity.',
-    visualMolecule: {
-      condensed: 'CH₃–CH₂–CH(CH₂–CH₃)–CH₂–CH₂–CH₃',
-      iupacName: '3-ethylhexane (6 carbons, NOT 5!)',
-      parentChainCarbons: 6,
-      notes: 'Notice how bending down into the -CH2-CH3 gives 6 carbons, whereas straight horizontal line gives only 5 carbons (pentane). Hexane is the true parent chain!'
-    },
-    keyTakeaways: [
-      'Carbon chains can turn corners or bend at 90° / 120° angles.',
-      'Do not assume the longest chain is always horizontal.',
-      'If two chains have identical length, choose the one with the greater number of substituents.'
+    durationMinutes: 5,
+    xpReward: 60,
+    isFreePreview: true,
+    summary: 'Discover why chemists replaced thousands of common names with one logical, universal IUPAC system.',
+    objectives: [
+      'Explain why systematic IUPAC names prevent confusion across textbooks and exams.',
+      'Recognize the core building blocks: prefixes, parent root, infix, and principal suffix.',
+      'Follow the See → Identify → Reason → Build learning cycle.',
     ],
-    commonMistakes: [
-      'Only counting carbons drawn in a straight line.',
-      'Counting carbons attached to oxygen or nitrogen as part of the carbon chain.'
-    ]
-  },
-  {
-    id: 'lesson-2-numbering',
-    topicId: 'numbering_rules',
-    title: 'Numbering the Parent Chain (Lowest Locant Rule)',
-    category: 'Fundamentals',
-    difficulty: 'Beginner',
-    duration: '5 min',
-    summary: 'How to number your carbon chain from the end that gives branches and groups the lowest numbers.',
-    explanation: `Once you have identified the parent chain, you have exactly two choices: number from **left-to-right** or **right-to-left**.
-
-IUPAC uses the **Lowest Locant Rule**: number from the direction that gives any branch (substituent) or functional group the lowest possible numbers at the first point of difference.
-
-For example, comparing (2, 4) versus (3, 5): 2 is lower than 3, so the numbering that gives 2 wins immediately!`,
-    keyRule: 'Always number from the terminus (end) that gives the lowest position numbers (locants) to substituents and functional groups.',
-    whyExplanation: 'Why the lowest numbers? Chemists want the smallest integers possible to make names compact and eliminate confusion between mirror-image numbering directions.',
-    visualMolecule: {
-      condensed: 'CH₃–CH(CH₃)–CH₂–CH₂–CH₃',
-      iupacName: '2-methylpentane (numbered Left-to-Right)',
-      parentChainCarbons: 5,
-      notes: 'Left-to-right gives branch at C-2. Right-to-left gives branch at C-4. Since 2 < 4, we must number from left to right!'
-    },
-    keyTakeaways: [
-      'Compare position numbers at the first point of difference.',
-      'Principal functional groups (like -OH, -COOH) take numbering priority over simple alkyl groups.',
-      'If a tie occurs from both ends, assign lower numbers according to alphabetical order of substituents.'
+    sections: [
+      {
+        heading: 'Why stop memorising?',
+        body: 'Old common names like “wood spirit” (methanol) or “formic acid” (methanoic acid) tell you nothing about the atoms inside the molecule. IUPAC created a single rulebook so anyone can draw the exact molecule from its name—and read the exact name from its drawing.',
+      },
+      {
+        heading: 'The building-block mindset',
+        body: 'For introductory molecules, every name behaves like a short sentence: [Substituents + positions] + [Parent chain root] + [Bond saturation] + [Principal functional group]. As molecules grow more complex, seniority and stereochemical descriptors join the system.',
+        callout: 'Rule of thumb: One structure maps to one preferred IUPAC name.',
+      },
     ],
-    commonMistakes: [
-      'Always starting numbering from Carbon 1 on the left side of the page.',
-      'Adding numbers together instead of comparing the first point of difference.'
-    ]
-  },
-  {
-    id: 'lesson-3-prefixes',
-    topicId: 'prefixes_alkanes',
-    title: 'Carbon Chain Prefixes (1 to 10 Carbons)',
-    category: 'Fundamentals',
-    difficulty: 'Beginner',
-    duration: '3 min',
-    summary: 'Memorize the universal Greek/Latin roots: meth, eth, prop, but, pent, hex, hept, oct, non, dec.',
-    explanation: `The root name of an organic molecule tells you how many carbons form the parent chain:
-
-1 Carbon = **Meth-** (e.g. Methane)
-2 Carbons = **Eth-** (e.g. Ethane)
-3 Carbons = **Prop-** (e.g. Propane)
-4 Carbons = **But-** (e.g. Butane - rhymes with "cute" root)
-5 Carbons = **Pent-** (e.g. Pentane, like pentagon)
-6 Carbons = **Hex-** (e.g. Hexane, like hexagon)
-7 Carbons = **Hept-** (e.g. Heptane)
-8 Carbons = **Oct-** (e.g. Octane, like octopus)
-9 Carbons = **Non-** (e.g. Nonane)
-10 Carbons = **Dec-** (e.g. Decane, like decade)
-
-**Memory Trick for 1-4:** **M**onkeys **E**at **P**eanut **B**utter (Meth-, Eth-, Prop-, But-). Carbons 5-10 use regular geometric prefixes.`,
-    keyRule: 'Root prefix = number of carbon atoms in parent chain.',
-    whyExplanation: 'Why these specific roots? Meth- comes from Greek "methy" (wine), Eth- from "aither" (sky/ether), Prop- from propionic acid, and But- from butyric acid (butter). After 4, IUPAC adopted Greek number prefixes.',
-    visualMolecule: {
-      condensed: 'CH₃–CH₂–CH₂–CH₂–CH₃',
-      iupacName: 'pentane (5 Carbons: Pent- + -ane)',
-      parentChainCarbons: 5,
-      notes: '5 straight carbons without double bonds = pent- + -ane = pentane.'
-    },
-    keyTakeaways: [
-      'Carbons 1-4: Meth-, Eth-, Prop-, But-.',
-      'Carbons 5-10: Pent-, Hex-, Hept-, Oct-, Non-, Dec-.',
-      'Saturated hydrocarbons (single C-C bonds only) take the suffix "-ane".'
-    ],
-    commonMistakes: [
-      'Mixing up Prop- (3) and But- (4). Remember M-E-P-B!',
-      'Forgetting that the prefix includes EVERY carbon in the continuous chain, not just the middle ones.'
-    ]
-  },
-  {
-    id: 'lesson-4-alkenes-alkynes',
-    topicId: 'alkenes_alkynes',
-    title: 'Alkenes and Alkynes (Double & Triple Bonds)',
-    category: 'Hydrocarbons',
-    difficulty: 'Intermediate',
-    duration: '5 min',
-    summary: 'Master the unsaturated suffixes "-ene" and "-yne" and how to locate multiple bonds.',
-    explanation: `When carbons share multiple pairs of electrons:
-- **Alkene:** Contains one or more carbon-carbon **double bonds (C=C)**. Suffix changes from -ane to **-ene**.
-- **Alkyne:** Contains one or more carbon-carbon **triple bonds (C≡C)**. Suffix changes from -ane to **-yne**.
-
-**Position Locant Rule:** Multiple bonds take higher numbering priority than simple alkyl branches or halogens! The position number is the lower-numbered carbon of the double/triple bond.
-
-For example, a 4-carbon chain with a double bond between C-2 and C-3 is named **but-2-ene** (or 2-butene in older notation; IUPAC 1993/2013 puts the number right before the suffix: *but-2-ene*).`,
-    keyRule: 'Give the multiple bond (C=C or C≡C) the lowest possible number, placed directly before -ene or -yne.',
-    whyExplanation: 'Why do double bonds take numbering priority over alkyl groups? Double bonds are reactive functional sites (pi bonds) that undergo addition reactions, making them chemically more important than inert C-C single bonds.',
-    visualMolecule: {
-      condensed: 'CH₃–CH=CH–CH₂–CH₃',
-      iupacName: 'pent-2-ene',
-      parentChainCarbons: 5,
-      notes: 'Numbered from left: C-1, C-2(=), C-3, C-4, C-5. Double bond starts at C-2. If numbered from right, it would be at C-3. 2 < 3, so pent-2-ene.'
-    },
-    keyTakeaways: [
-      'C=C double bond suffix is "-ene".',
-      'C≡C triple bond suffix is "-yne".',
-      'The double bond must be included in the parent chain even if a longer saturated chain exists!'
-    ],
-    commonMistakes: [
-      'Putting the higher number of the double bond (e.g. calling it pent-3-ene instead of pent-2-ene).',
-      'Prioritizing a methyl branch over a double bond when numbering.'
-    ]
-  },
-  {
-    id: 'lesson-5-alkyl-substituents',
-    topicId: 'alkyl_substituents',
-    title: 'Alkyl Branches and Punctuation Rules',
-    category: 'Fundamentals',
-    difficulty: 'Intermediate',
-    duration: '6 min',
-    summary: 'How to name methyl, ethyl, propyl branches and write IUPAC names with correct hyphens and commas.',
-    explanation: `A carbon branch attached to the parent chain is called an **alkyl group**. It is formed by removing one hydrogen from an alkane:
-- -CH₃: **methyl** (from methane)
-- -CH₂CH₃: **ethyl** (from ethane)
-- -CH₂CH₂CH₃: **propyl** (from propane)
-- -CH(CH₃)₂: **isopropyl** (1-methylethyl)
-
-**Multiplier Prefixes:** If the same branch appears more than once, use:
-- 2 branches: **di-** (e.g., dimethyl)
-- 3 branches: **tri-** (e.g., trimethyl)
-- 4 branches: **tetra-** (e.g., tetramethyl)
-
-**Punctuation Rules (Crucial for JAMB & WAEC!):**
-1. Use **commas** between numbers: \`2,2-\` or \`2,3-\`
-2. Use **hyphens** between numbers and letters: \`2-methyl\`, \`3-ethyl-\`
-3. Write the final name as a **single word**: \`2,3-dimethylhexane\` (no spaces!)`,
-    keyRule: 'List substituents alphabetically (ethyl before methyl). Prefixes di-, tri-, tetra- are NOT alphabetized.',
-    whyExplanation: 'Why ignore di- and tri- in alphabetical order? Because "di" is just a quantity multiplier, not the fundamental name of the branch. Ethyl starts with E, methyl starts with M, regardless of whether there are two methyls ("dimethyl").',
-    visualMolecule: {
-      condensed: 'CH₃–CH(CH₃)–CH(CH₃)–CH₂–CH₃',
-      iupacName: '2,3-dimethylpentane',
-      parentChainCarbons: 5,
-      notes: 'Parent chain is 5 carbons (pentane). Methyl branches at C-2 and C-3. Multiplier "di" used because there are two identical branches.'
-    },
-    keyTakeaways: [
-      'Comma between numbers (2,2-). Hyphen between number and word (2-methyl).',
-      'Alphabetize by base name: ethyl before methyl, even if it is "dimethyl".',
-      'Do not leave spaces between the last substituent and the parent chain.'
-    ],
-    commonMistakes: [
-      'Alphabetizing dimethyl under "D" instead of "M". Ethyl still comes first!',
-      'Forgetting the multiplier (writing 2,3-methylpentane instead of 2,3-dimethylpentane).'
-    ]
-  },
-  {
-    id: 'lesson-6-alcohols',
-    topicId: 'alcohols',
-    title: 'Alcohols (-OH Group)',
-    category: 'Functional Groups',
-    difficulty: 'Intermediate',
-    duration: '5 min',
-    summary: 'Naming hydroxy compounds with the "-ol" suffix and primary, secondary, and tertiary classification.',
-    explanation: `Alcohols contain the hydroxyl functional group: **-OH**.
-
-**IUPAC Naming:**
-1. Drop the final "-e" from the parent alkane name and add the suffix **"-ol"** (e.g., ethane → ethan**ol**).
-2. For chains of 3 carbons or more, include the **locant** (number) of the carbon bearing the -OH group.
-3. The parent chain MUST contain the carbon attached to the -OH group.
-4. Number from the end that gives the -OH carbon the lowest number—**the -OH group has higher priority than alkyl branches, halogens, or double bonds!**
-
-**Classification:**
-- **Primary (1°):** -OH carbon is attached to 1 other carbon (e.g., ethanol).
-- **Secondary (2°):** -OH carbon is attached to 2 other carbons (e.g., propan-2-ol).
-- **Tertiary (3°):** -OH carbon is attached to 3 other carbons (e.g., 2-methylpropan-2-ol).`,
-    keyRule: 'Replace alkane "-e" with "-ol", giving the -OH carbon the lowest possible locant.',
-    whyExplanation: 'Why does -OH outrank alkyl groups? The hydroxyl oxygen has high electronegativity and hydrogen bonding ability, fundamentally dictating the chemical reactivity and boiling point of the molecule.',
-    visualMolecule: {
+    keyRule: 'Always decode a molecule systematically: functional group → parent chain → numbering → substituents → assembly.',
+    whyExplanation: 'Systematic naming lets scientists, pharmacists, and examiners across the world communicate exact molecular connectivity without ambiguity.',
+    misconception: 'Thinking organic naming is a random list of names you must memorize by heart.',
+    visualExample: {
       condensed: 'CH₃–CH₂–CH(CH₃)–CH₂–OH',
       iupacName: '2-methylbutan-1-ol',
-      parentChainCarbons: 4,
-      notes: 'Parent chain has 4 carbons (butan-1-ol). Carbon 1 is the -OH carbon. Methyl branch is on carbon 2. Answer: 2-methylbutan-1-ol.'
+      caption: 'Four clear roles working together—not a random word.',
+      highlightParts: [
+        { label: '2-methyl', role: 'Substituent & locant' },
+        { label: 'butan', role: '4-carbon parent chain' },
+        { label: '1', role: 'Position of –OH group' },
+        { label: 'ol', role: 'Alcohol suffix' },
+      ],
     },
-    keyTakeaways: [
-      'Suffix: -ol (e.g., propan-1-ol, butan-2-ol).',
-      'If multiple -OH groups exist: -diol (2), -triol (3), keeping the full alkane name (e.g., propane-1,2,3-triol / glycerol).',
-      'The -OH group outranks alkyl branches and halogens when numbering.'
+    workedExamples: [
+      {
+        title: 'Decoding ethanol',
+        formula: 'CH₃–CH₂–OH',
+        name: 'ethanol',
+        steps: ['Functional group: –OH (alcohol → -ol)', 'Parent chain: 2 carbons (eth-)', 'Only single C–C bonds (-an-)', 'Join: eth + an + ol = ethanol'],
+        tip: 'No number is needed for 2-carbon ethanol because C-1 and C-2 are equivalent.',
+      },
     ],
-    commonMistakes: [
-      'Numbering from the end closer to a methyl group instead of the -OH group.',
-      'Dropping the "an" infix (e.g., saying "butol" instead of "butan-1-ol").'
-    ]
+    guidedActivity: {
+      prompt: 'Which part of “2-methylbutan-1-ol” tells you the compound belongs to the alcohol family?',
+      choices: [
+        { label: '2-methyl', isCorrect: false, feedback: 'That identifies a –CH₃ branch at carbon 2.' },
+        { label: 'butan', isCorrect: false, feedback: 'That tells you the parent chain has 4 carbons.' },
+        { label: '-ol', isCorrect: true, feedback: 'Correct! The suffix “-ol” signals the hydroxyl (–OH) functional group.' },
+      ],
+      hint: 'Check the principal suffix at the very end of the name.',
+    },
+    knowledgeChecks: [
+      {
+        question: 'What is the main advantage of IUPAC nomenclature over common names?',
+        options: [
+          'It is always shorter to write',
+          'It systematically reveals the exact structure of the compound',
+          'It only applies to alkanes',
+        ],
+        correctIndex: 1,
+        explanation: 'Every part of an IUPAC name directly encodes connectivity, chain length, and functional groups.',
+        whyExplanation: 'Without systematic rules, millions of organic molecules would require arbitrary historical names.',
+      },
+    ],
+    commonMistakes: ['Trying to memorize complete names instead of practicing the rule order.', 'Ignoring hyphens and commas during written exams.'],
+    takeaways: ['IUPAC names are built from logical pieces.', 'Every piece answers a specific structural question.'],
   },
   {
-    id: 'lesson-7-carbonyls',
-    topicId: 'aldehydes',
-    title: 'Aldehydes & Ketones (Carbonyl C=O Groups)',
+    id: 'lesson-2-roots',
+    number: 2,
+    slug: 'carbon-chains-parent-roots',
+    topicId: 'parent_roots',
+    title: 'Understanding Carbon Chains and Parent Roots',
+    category: 'Foundations',
+    difficulty: 'Beginner',
+    durationMinutes: 4,
+    xpReward: 60,
+    isFreePreview: true,
+    summary: 'Master the universal C1–C10 parent roots: meth, eth, prop, but, pent, hex, hept, oct, non, dec.',
+    objectives: [
+      'Recall the root names for 1 through 10 continuous carbon atoms.',
+      'Pair carbon roots with the saturated alkane suffix “-ane”.',
+    ],
+    sections: [
+      {
+        heading: 'The 10 roots you will use everywhere',
+        body: '1 = meth- • 2 = eth- • 3 = prop- • 4 = but- • 5 = pent- • 6 = hex- • 7 = hept- • 8 = oct- • 9 = non- • 10 = dec-. Notice that carbons 1–4 come from historical roots, while 5–10 match Greek polygon prefixes.',
+      },
+      {
+        heading: 'Memory anchor for C1–C4',
+        body: 'Remember: Monkeys Eat Peanut Butter → Meth-, Eth-, Prop-, But-. Once you hit 5 (pentagon = pent-), geometry takes over!',
+        callout: 'Formula check: acyclic alkanes follow CₙH₂ₙ₊₂.',
+      },
+    ],
+    keyRule: 'The parent root always equals the number of carbon atoms in the chosen parent backbone.',
+    whyExplanation: 'Standardized roots mean every chemist immediately knows the backbone size whether the molecule is an alkane, alcohol, or carboxylic acid.',
+    misconception: 'Swapping prop- (3) and but- (4), or hex- (6) and hept- (7).',
+    visualExample: {
+      condensed: 'CH₃–CH₂–CH₂–CH₂–CH₃',
+      iupacName: 'pentane',
+      caption: '5 carbons with only single C–C bonds: pent- + -ane.',
+    },
+    workedExamples: [
+      {
+        title: 'Counting a 6-carbon alkane',
+        formula: 'CH₃–CH₂–CH₂–CH₂–CH₂–CH₃',
+        name: 'hexane',
+        steps: ['Count continuous carbons: 6', 'Root for 6 = hex-', 'All single bonds → suffix -ane', 'Result: hexane'],
+        tip: 'Formula check: C₆H₁₄ matches CₙH₂ₙ₊₂.',
+      },
+    ],
+    guidedActivity: {
+      prompt: 'Which root prefix represents a 7-carbon continuous chain?',
+      choices: [
+        { label: 'hex-', isCorrect: false, feedback: 'hex- is 6 carbons (like a hexagon).' },
+        { label: 'hept-', isCorrect: true, feedback: 'Spot on! hept- means 7 carbons.' },
+        { label: 'oct-', isCorrect: false, feedback: 'oct- is 8 carbons (like an octagon).' },
+      ],
+      hint: 'Think of the Greek word for a 7-sided figure: heptagon.',
+    },
+    knowledgeChecks: [
+      {
+        question: 'What is the parent root for a 4-carbon saturated chain?',
+        options: ['prop-', 'but-', 'pent-'],
+        correctIndex: 1,
+        explanation: 'M(1) E(2) P(3) B(4) → “but-” gives butane.',
+        whyExplanation: 'But- derives historically from butyric acid (found in butter).',
+      },
+    ],
+    commonMistakes: ['Counting hydrogen atoms instead of carbon atoms.', 'Confusing propane (C3) and butane (C4).'],
+    takeaways: ['Master C1–C10 roots cold—every lesson builds on them.', 'Saturated alkanes end in “-ane”.'],
+  },
+  {
+    id: 'lesson-3-longest-chain',
+    number: 3,
+    slug: 'choosing-longest-parent-chain',
+    topicId: 'longest_chain',
+    title: 'Choosing the Longest Appropriate Parent Chain',
+    category: 'Foundations',
+    difficulty: 'Beginner',
+    durationMinutes: 5,
+    xpReward: 70,
+    isFreePreview: true,
+    summary: 'Stop reading strictly left-to-right. Trace bending paths and apply tie-breaker rules accurately.',
+    objectives: [
+      'Trace continuous carbon paths that bend around corners.',
+      'Resolve ties by selecting the chain with more substituents.',
+    ],
+    sections: [
+      {
+        heading: 'Chains can bend!',
+        body: 'Single C–C bonds rotate freely in three dimensions. Textbooks frequently draw an ethyl branch hanging downward—turning a 6-carbon hexane backbone into a deceptive 5-carbon horizontal line.',
+      },
+      {
+        heading: 'What if two chains tie in length?',
+        body: 'If two continuous paths have the exact same carbon count (and contain the same principal group), choose the chain with the GREATER number of substituents (simpler branches).',
+        callout: 'Always trace without lifting your pencil or doubling back.',
+      },
+    ],
+    keyRule: 'The parent chain is the longest continuous carbon chain containing the principal functional group and multiple bonds.',
+    whyExplanation: 'Picking the longest path keeps substituent names shorter and guarantees one unique backbone.',
+    misconception: 'Assuming the parent chain is always printed horizontally straight across the page.',
+    visualExample: {
+      condensed: 'CH₃–CH₂–CH(CH₂–CH₃)–CH₂–CH₂–CH₃',
+      iupacName: '3-ethylhexane',
+      caption: 'Wait—check carefully! Bending down gives 6 carbons (hexane), NOT 5 (pentane).',
+    },
+    workedExamples: [
+      {
+        title: 'Catching the bent hexane',
+        formula: 'CH₃–CH₂–CH(CH₂CH₃)–CH₂–CH₂–CH₃',
+        name: '3-ethylhexane',
+        steps: ['Horizontal line: 6C (wait—if written with 1 fewer on right it looks like 5C!)', 'Always test every endpoint-to-endpoint path', 'Pick the path with 6 carbons and the ethyl branch at C-3'],
+        tip: 'Circle every terminal CH₃ group and measure paths between every pair.',
+      },
+    ],
+    guidedActivity: {
+      prompt: 'When two chains have identical length in a branched alkane, which one wins?',
+      choices: [
+        { label: 'The one written horizontally', isCorrect: false, feedback: 'Drawing orientation never decides IUPAC priority.' },
+        { label: 'The one with more substituents', isCorrect: true, feedback: 'Correct! More substituents produces simpler, shorter branch names.' },
+        { label: 'The one with fewer substituents', isCorrect: false, feedback: 'Fewer substituents creates more complex branched branches.' },
+      ],
+      hint: 'IUPAC prefers simpler branch names.',
+    },
+    knowledgeChecks: [
+      {
+        question: 'Which statement about choosing a parent chain is TRUE?',
+        options: [
+          'It must be drawn in a straight line',
+          'It must include the principal functional group even if a longer side chain exists',
+          'It can include oxygen atoms in the carbon count',
+        ],
+        correctIndex: 1,
+        explanation: 'The principal functional group always overrides raw chain length.',
+        whyExplanation: 'The suffix reflects the functional group, so the backbone must carry it.',
+      },
+    ],
+    commonMistakes: ['Stopping at a horizontal line.', 'Counting heteroatoms (O, N, Cl) as carbons.'],
+    takeaways: ['Trace every corner path.', 'Break equal-length ties using the most substituents.'],
+  },
+  {
+    id: 'lesson-4-numbering',
+    number: 4,
+    slug: 'numbering-rules-lowest-locants',
+    topicId: 'numbering_locants',
+    title: 'Numbering Rules and Lowest Locants',
+    category: 'Foundations',
+    difficulty: 'Beginner',
+    durationMinutes: 6,
+    xpReward: 70,
+    isFreePreview: true,
+    summary: 'Compare numbering directions using the first point of difference—never by guessing or adding sums.',
+    objectives: [
+      'Compare left-to-right and right-to-left locant sets properly.',
+      'Apply the first-point-of-difference rule on exam traps like 2,2,4 vs 2,4,4.',
+    ],
+    sections: [
+      {
+        heading: 'Two ends, one winner',
+        body: 'Once you know your parent chain, test numbering from both ends and write down the two sorted locant lists.',
+      },
+      {
+        heading: 'First point of difference',
+        body: 'Compare the two lists position by position from left to right. The FIRST position where they differ decides the winner immediately. Example: (2, 2, 4) vs (2, 4, 4) → first numbers tie (2 = 2); second numbers differ (2 < 4) → (2, 2, 4) wins!',
+        callout: 'Do NOT rely on the “sum of locants” shortcut—it fails on some molecules.',
+      },
+    ],
+    keyRule: 'Assign locants to give the lowest number set at the first point of difference.',
+    whyExplanation: 'Comparing position-by-position guarantees an unambiguous mathematical tie-breaker for every molecule.',
+    misconception: 'Always starting numbering from C-1 on the left side of the diagram.',
+    visualExample: {
+      condensed: '(CH₃)₃C–CH₂–CH(CH₃)₂',
+      iupacName: '2,2,4-trimethylpentane',
+      caption: 'Comparing (2,2,4) vs (2,4,4): 2 beats 4 at the second position.',
+    },
+    workedExamples: [
+      {
+        title: 'Resolving 2,2,4 vs 2,4,4',
+        formula: '(CH₃)₃C–CH₂–CH(CH₃)₂',
+        name: '2,2,4-trimethylpentane',
+        steps: ['Expand structure onto a 5-carbon chain', 'Left→Right locants: 2, 2, 4', 'Right→Left locants: 2, 4, 4', 'Second digit: 2 < 4 → 2,2,4-trimethylpentane wins'],
+        tip: 'Always write BOTH lists down before picking.',
+      },
+    ],
+    guidedActivity: {
+      prompt: 'Which locant set wins under IUPAC lowest-locant rules?',
+      choices: [
+        { label: '(2, 3, 5)', isCorrect: true, feedback: 'Correct! At the first point of difference (position 2), 3 < 4.' },
+        { label: '(2, 4, 5)', isCorrect: false, feedback: '4 is higher than 3 at the second position.' },
+      ],
+      hint: 'Compare the first numbers, then the second numbers.',
+    },
+    knowledgeChecks: [
+      {
+        question: 'In 2-methylpentane, why is it NOT named 4-methylpentane?',
+        options: ['Because 2 is lower than 4', 'Because methyl always sits on the left', 'Because pentane has 4 carbons'],
+        correctIndex: 0,
+        explanation: 'Numbering from the branch side gives locant 2 instead of 4.',
+        whyExplanation: 'Lowest locants keep names standardized regardless of how a molecule is flipped.',
+      },
+    ],
+    commonMistakes: ['Numbering left-to-right out of habit.', 'Using the sum of locants instead of first point of difference.'],
+    takeaways: ['Test both ends every time.', 'Stop comparing at the first differing digit.'],
+  },
+  {
+    id: 'lesson-5-substituents',
+    number: 5,
+    slug: 'identifying-naming-substituents',
+    topicId: 'substituents',
+    title: 'Identifying and Naming Substituents',
+    category: 'Hydrocarbons',
+    difficulty: 'Intermediate',
+    durationMinutes: 6,
+    xpReward: 80,
+    isFreePreview: false,
+    summary: 'Name alkyl branches, apply di-/tri-/tetra- multipliers, and sort prefixes alphabetically.',
+    objectives: [
+      'Recognize methyl, ethyl, and propyl alkyl groups.',
+      'Sort prefixes alphabetically while ignoring di-, tri-, tetra-.',
+      'Use exact comma and hyphen punctuation.',
+    ],
+    sections: [
+      {
+        heading: 'Alkyl groups end in “-yl”',
+        body: 'Remove one hydrogen from an alkane to get a branch: methane → methyl (–CH₃), ethane → ethyl (–CH₂CH₃), propane → propyl (–CH₂CH₂CH₃).',
+      },
+      {
+        heading: 'Alphabetical order rule',
+        body: 'Always list different substituents alphabetically by their BASE name. Ignore multiplying prefixes (di-, tri-, tetra-). So “ethyl” ALWAYS comes before “dimethyl” (e before m).',
+        callout: 'Punctuation: commas between numbers (2,3-) • hyphens between numbers and letters (3-ethyl-).',
+      },
+    ],
+    keyRule: 'List substituents alphabetically ignoring di-/tri-/tetra-, with commas between numbers and hyphens between numbers and letters.',
+    whyExplanation: '“di-” only reports how many copies exist; the chemical group identity starts with “m” in methyl.',
+    misconception: 'Alphabetizing “dimethyl” under “D” instead of “M”.',
+    visualExample: {
+      condensed: 'CH₃–CH(CH₃)–CH(C₂H₅)–CH(CH₃)–CH₂–CH₃',
+      iupacName: '3-ethyl-2,4-dimethylhexane',
+      caption: 'Notice “e” in ethyl precedes “m” in dimethyl.',
+    },
+    workedExamples: [
+      {
+        title: 'Two identical branches',
+        formula: 'CH₃–CH(CH₃)–CH₂–CH(CH₃)–CH₃',
+        name: '2,4-dimethylpentane',
+        steps: ['Parent: 5C (pentane)', 'Branches: two methyls at C-2 and C-4', 'Use multiplier “di-”', 'Combine: 2,4-dimethylpentane'],
+        tip: 'Every branch needs its own locant number—even when two share the same carbon (2,2-dimethyl).',
+      },
+    ],
+    guidedActivity: {
+      prompt: 'Which prefix order is correct?',
+      choices: [
+        { label: '2,4-dimethyl-3-ethylhexane', isCorrect: false, feedback: 'Careful! Ignore “di-” when sorting alphabetically.' },
+        { label: '3-ethyl-2,4-dimethylhexane', isCorrect: true, feedback: 'Exact! “e” (ethyl) comes before “m” (methyl).' },
+      ],
+      hint: 'Compare the first letter of the base substituent name.',
+    },
+    knowledgeChecks: [
+      {
+        question: 'Which punctuation separates two locant numbers?',
+        options: ['A space (2 4)', 'A comma (2,4)', 'A hyphen (2-4)'],
+        correctIndex: 1,
+        explanation: 'Commas separate adjacent digits (2,4-dimethylpentane).',
+        whyExplanation: 'Hyphens specifically link digits to letters, keeping number groups unambiguous.',
+      },
+    ],
+    commonMistakes: ['Dropping di-/tri- when repeats appear.', 'Alphabetizing under “d” for dimethyl.'],
+    takeaways: ['Alkyl = root + -yl.', 'Ignore di/tri/tetra during alphabetical sorting.'],
+  },
+  {
+    id: 'lesson-6-priority',
+    number: 6,
+    slug: 'functional-groups-priority',
+    topicId: 'functional_priority',
+    title: 'Functional Groups and Their Priority',
     category: 'Functional Groups',
     difficulty: 'Intermediate',
-    duration: '6 min',
-    summary: 'Distinguish terminal carbonyls (aldehydes, -al) from internal carbonyls (ketones, -one).',
-    explanation: `Both aldehydes and ketones contain the **carbonyl group (C=O)**:
-
-### 1. Aldehydes (-al)
-- The carbonyl carbon is **terminal** (at the very end of the chain, bonded to at least one hydrogen: **-CHO**).
-- Suffix: **"-al"** (e.g., methanal, ethanal, propanal).
-- **Crucial Rule:** The carbonyl carbon is **ALWAYS Carbon-1**. You never need to write a number for the aldehyde group in a simple chain! (e.g., propanal, NOT propan-1-al).
-
-### 2. Ketones (-one)
-- The carbonyl carbon is **internal** (sandwiched between two other carbon atoms: **R–CO–R'**).
-- Suffix: **"-one"** (pronounced "own", e.g., propanone, butanone, pentan-2-one).
-- For chains of 5 carbons or more, you must specify the position number (e.g., pentan-2-one vs pentan-3-one).`,
-    keyRule: 'Aldehydes end in "-al" (C-1 always). Ketones end in "-one" (internal, numbered for lowest locant).',
-    whyExplanation: 'Why is an aldehyde carbon always Carbon-1? Because it is attached to hydrogen at the end of a chain; it cannot be internal. Number 1 is mathematically required, so writing "1-al" is redundant.',
-    visualMolecule: {
-      condensed: 'CH₃–CH₂–C(=O)–CH₃',
-      iupacName: 'butanone (or butan-2-one)',
-      parentChainCarbons: 4,
-      notes: 'Carbonyl C=O is at C-2 (numbered from right). Suffix is -one because it is an internal ketone.'
-    },
-    keyTakeaways: [
-      'Aldehyde suffix: -al (methanal = formaldehyde, ethanal = acetaldehyde).',
-      'Ketone suffix: -one (propanone = acetone).',
-      'Aldehyde C is always C-1; ketone C requires a locant for 5+ carbons.'
+    durationMinutes: 7,
+    xpReward: 90,
+    isFreePreview: false,
+    summary: 'Master the IUPAC seniority ladder so you always know which group wins the suffix.',
+    objectives: [
+      'Rank major functional groups from carboxylic acids down to halogens.',
+      'Convert subordinate functional groups into prefixes (hydroxy-, amino-, oxo-).',
     ],
-    commonMistakes: [
-      'Confusing the spelling of -al (aldehyde) with -ol (alcohol) on handwritten exams!',
-      'Numbering a ketone from the far end away from the carbonyl.'
-    ]
-  },
-  {
-    id: 'lesson-8-carboxylic-acids',
-    topicId: 'carboxylic_acids',
-    title: 'Carboxylic Acids (-COOH) & Esters (-COOR)',
-    category: 'Functional Groups',
-    difficulty: 'Advanced',
-    duration: '6 min',
-    summary: 'Master the top-priority carboxyl group (-oic acid) and the fragrant ester family (-oate).',
-    explanation: `### Carboxylic Acids (-COOH)
-- Functional group: **-C(=O)OH**, written compactly as **-COOH**.
-- Suffix: **"-oic acid"** (e.g., methanoic acid, ethanoic acid).
-- **Top Priority:** Carboxylic acids have the highest priority of all standard high school functional groups.
-- The carboxyl carbon is **ALWAYS Carbon-1**.
-
-### Esters (-COOR)
-- Formed by the condensation reaction of a carboxylic acid and an alcohol (esterification).
-- Suffix: **"-oate"**.
-- **Two-Part Naming Strategy:**
-  1. First word: Name the alkyl group attached directly to the single-bonded oxygen (from the alcohol, e.g., "ethyl").
-  2. Second word: Name the carbon chain containing the C=O group with suffix "-oate" (e.g., "ethanoate").
-  - Example: **ethyl ethanoate** (\`CH₃COOCH₂CH₃\`).`,
-    keyRule: 'Carboxylic acids = "-oic acid" (C-1 always). Esters = "[alkyl] [alkanoate]" two-word name.',
-    whyExplanation: 'Why do carboxylic acids have top priority? The carboxyl group combines both a carbonyl and a hydroxyl group, giving it strong resonance stabilization, highest acidity, and strong polarity.',
-    visualMolecule: {
-      condensed: 'CH₃–CH(CH₃)–CH₂–COOH',
-      iupacName: '3-methylbutanoic acid',
-      parentChainCarbons: 4,
-      notes: 'Carbonyl carbon of -COOH is C-1. C-2 is CH2, C-3 holds the methyl branch, C-4 is CH3. 3-methylbutanoic acid.'
-    },
-    keyTakeaways: [
-      'Carboxylic acid C is ALWAYS carbon 1.',
-      'Ethanoic acid is common acetic acid (vinegar). Methanoic acid is formic acid (ant stings).',
-      'Esters have two separate words: [alkyl on oxygen] + [acyl chain + oate].'
+    sections: [
+      {
+        heading: 'One suffix rule',
+        body: 'Priority from highest to lowest: 1. Carboxylic acid (–COOH) • 2. Ester (–COOR) • 3. Amide (–CONH₂) • 4. Aldehyde (–CHO) • 5. Ketone (–CO–) • 6. Alcohol (–OH) • 7. Amine (–NH₂) • 8. Alkene/Alkyne • 9. Halogens & alkyl groups.',
+      },
+      {
+        heading: 'Promotion vs demotion',
+        body: 'The single highest-priority group wins the SUFFIX. Every lower-priority group is demoted to a PREFIX: –OH becomes “hydroxy-”, –NH₂ becomes “amino-”, and internal C=O becomes “oxo-”.',
+      },
     ],
-    commonMistakes: [
-      'Naming an ester backwards (e.g., calling ethyl methanoate "methyl ethanoate"). Look at which oxygen is double bonded!',
-      'Numbering a carboxylic acid from the other end of the chain.'
-    ]
-  },
-  {
-    id: 'lesson-9-haloalkanes-amines',
-    topicId: 'haloalkanes',
-    title: 'Haloalkanes, Amines (-NH₂) & Amides (-CONH₂)',
-    category: 'Functional Groups',
-    difficulty: 'Advanced',
-    duration: '6 min',
-    summary: 'Halogen prefixes (fluoro, chloro, bromo, iodo) and nitrogen-containing organic compounds.',
-    explanation: `### Haloalkanes (Alkyl Halides)
-- Halogens (F, Cl, Br, I) are treated strictly as **substituents** (prefixes):
-  - -F: **fluoro-**
-  - -Cl: **chloro-**
-  - -Br: **bromo-**
-  - -I: **iodo-**
-- They do NOT change the suffix ending (it stays -ane, -ene, etc.). Example: \`2-bromopropane\`.
-- Alphabetize by halogen name: bromo comes before chloro, chloro before fluoro.
-
-### Amines (-NH₂)
-- Contain the amino group bonded to carbon: \`R-NH₂\`.
-- Suffix: **"-amine"** (e.g., methanamine, ethanamine, or propan-2-amine).
-
-### Amides (-CONH₂)
-- Contain a carbonyl attached directly to nitrogen: \`R-C(=O)NH₂\`.
-- Suffix: **"-amide"** (e.g., ethanamide, propanamide).`,
-    keyRule: 'Halogens are named as prefixes (chloro-, bromo-). Amines end in -amine, amides end in -amide.',
-    whyExplanation: 'Why are halogens treated as prefixes rather than suffixes? Historically and structurally, halogen atoms are monovalent terminal substituents that substitute for a hydrogen atom without altering the core functional reactivity class like an -OH or -COOH does.',
-    visualMolecule: {
-      condensed: 'CH₃–CH(Br)–CH₂–Cl',
-      iupacName: '2-bromo-1-chloropropane',
-      parentChainCarbons: 3,
-      notes: 'Numbered from right so Cl is at C-1 and Br is at C-2 (1,2-locants). Bromo is listed first alphabetically.'
-    },
-    keyTakeaways: [
-      'Halogens are prefixes: bromo-, chloro-, fluoro-, iodo-.',
-      'Alphabetize halogens: Bromo > Chloro > Fluoro > Iodo.',
-      'Amide is -CONH2 (suffix -amide); Amine is -NH2 (suffix -amine).'
-    ],
-    commonMistakes: [
-      'Changing the suffix of the molecule to "chlorane" or "bromane" (incorrect!).',
-      'Confusing amine (-NH2) with amide (-CONH2).'
-    ]
-  },
-  {
-    id: 'lesson-10-aromatics',
-    topicId: 'aromatics',
-    title: 'Benzene and Basic Aromatic Compounds',
-    category: 'Special Topics',
-    difficulty: 'Advanced',
-    duration: '5 min',
-    summary: 'Master the planar benzene ring (C₆H₆), IUPAC numbering, and ortho/meta/para naming.',
-    explanation: `**Benzene (C₆H₆)** is a 6-carbon cyclic ring with delocalized pi electrons.
-
-### Common Monosubstituted Benzenes:
-- Benzene with -CH₃: **Methylbenzene** (common name: **Toluene**)
-- Benzene with -OH: **Phenol** (hydroxybenzene)
-- Benzene with -NH₂: **Aminobenzene** (common name: **Aniline**)
-- Benzene with -COOH: **Benzoic acid**
-- Benzene with -NO₂: **Nitrobenzene**
-
-### Disubstituted Benzenes (Position Rules):
-When two groups are on the ring:
-- **1,2- positions:** Called **ortho- (o-)** (adjacent carbons)
-- **1,3- positions:** Called **meta- (m-)** (one carbon in between)
-- **1,4- positions:** Called **para- (p-)** (opposite sides of ring)
-
-*JAMB & IJMB test both numbers (e.g. 1,2-dichlorobenzene) and classical terms (o-dichlorobenzene).*`,
-    keyRule: 'Number the benzene ring to give substituents the lowest locants. 1,2 = ortho, 1,3 = meta, 1,4 = para.',
-    whyExplanation: 'Why do benzene rings show exceptional stability? The six pi electrons are completely delocalized across the ring (resonance aromatic stabilization), making benzene resist addition reactions in favor of substitution.',
-    visualMolecule: {
-      condensed: 'C₆H₄(CH₃)₂(1,4-)',
-      iupacName: '1,4-dimethylbenzene (p-xylene)',
-      parentChainCarbons: 6,
-      notes: 'Methyl groups are on opposite carbons 1 and 4 of the benzene ring (para position).'
-    },
-    keyTakeaways: [
-      '1,2- = ortho (o-)',
-      '1,3- = meta (m-)',
-      '1,4- = para (p-)',
-      'When benzene is a substituent attached to a longer chain, it is called a "phenyl" group.'
-    ],
-    commonMistakes: [
-      'Treating benzene as a simple cyclohexatriene with separate single and double bonds.',
-      'Confusing "phenyl" (-C6H5 substituent) with "phenol" (C6H5OH).'
-    ]
-  },
-  {
-    id: 'lesson-11-multifunctional',
-    topicId: 'multifunctional',
-    title: 'Compounds with Multiple Functional Groups (Priority Rules)',
-    category: 'Special Topics',
-    difficulty: 'IJMB/JAMB Challenge',
-    duration: '7 min',
-    summary: 'When a compound has both an -OH and a -COOH, which one decides the suffix? Master IUPAC seniority.',
-    explanation: `When a molecule has more than one functional group, you cannot give both a suffix! 
-
-IUPAC has a strict **Seniority / Priority Order**:
-1. **Carboxylic acid (-COOH)** → Top King! (suffix: -oic acid)
-2. **Ester (-COOR)** → (suffix: -oate)
-3. **Amide (-CONH₂)** → (suffix: -amide)
-4. **Aldehyde (-CHO)** → (suffix: -al)
-5. **Ketone (-CO-)** → (suffix: -one)
-6. **Alcohol (-OH)** → (suffix: -ol; if junior: **"hydroxy-"** prefix)
-7. **Amine (-NH₂)** → (suffix: -amine; if junior: **"amino-"** prefix)
-8. **Alkene / Alkyne (C=C / C≡C)** → (infix: -en- / -yn-)
-9. **Halogens & Alkyls (-Cl, -Br, -CH₃)** → Always prefixes!
-
-**The Golden Rule:** The highest priority group wins the **SUFFIX**. All other subordinate functional groups are demoted to **PREFIXES**!`,
-    keyRule: 'Highest priority group gets the suffix and lowest locant. Subordinate groups become prefixes (e.g. -OH becomes "hydroxy-").',
-    whyExplanation: 'Why does IUPAC demote lower groups to prefixes? A chemical name can only have ONE principal suffix (the functional identity). Secondary groups are simply modifiers describing what is attached to that parent.',
-    visualMolecule: {
+    keyRule: 'Only the highest-priority functional group receives the suffix; all others become alphabetical prefixes.',
+    whyExplanation: 'A chemical name defines one primary functional class so reactivity and classification remain clear.',
+    misconception: 'Stacking two suffixes together like “butan-ol-oic acid”.',
+    visualExample: {
       condensed: 'CH₃–CH(OH)–CH₂–COOH',
       iupacName: '3-hydroxybutanoic acid',
-      parentChainCarbons: 4,
-      notes: '-COOH has higher priority than -OH. -COOH is C-1 and gives the suffix "-oic acid". -OH is demoted to the prefix "3-hydroxy-".'
+      caption: '–COOH takes C-1 & suffix; –OH becomes prefix 3-hydroxy-.',
     },
-    keyTakeaways: [
-      '-COOH > -CHO > -CO- > -OH > -NH2 > Alkene > Halogen/Alkyl.',
-      'When demoted to a prefix: -OH becomes "hydroxy-", -NH2 becomes "amino-", C=O becomes "oxo-".',
-      'The principal functional group determines carbon 1 / lowest locant direction.'
+    workedExamples: [
+      {
+        title: 'Acid + Alcohol',
+        formula: 'CH₃–CH(OH)–CH₂–COOH',
+        name: '3-hydroxybutanoic acid',
+        steps: ['–COOH outranks –OH', 'C-1 = –COOH carbon', '–OH at C-3 → prefix “hydroxy-”', 'Combine: 3-hydroxybutanoic acid'],
+        tip: 'Always check for –COOH first when scanning a molecule.',
+      },
     ],
-    commonMistakes: [
-      'Trying to give two suffixes (e.g., calling it "butanol-oic acid" instead of "3-hydroxybutanoic acid").',
-      'Numbering from the -OH end instead of the higher priority -COOH end.'
-    ]
-  }
+    guidedActivity: {
+      prompt: 'When –COOH and –NH₂ appear in the same molecule, what happens to –NH₂?',
+      choices: [
+        { label: 'It becomes the prefix “amino-”', isCorrect: true, feedback: 'Correct! –COOH outranks –NH₂.' },
+        { label: 'It becomes the suffix “-amine”', isCorrect: false, feedback: 'Carboxylic acid holds higher priority.' },
+      ],
+      hint: 'Check which group sits at rank #1.',
+    },
+    knowledgeChecks: [
+      {
+        question: 'Which group has the HIGHEST seniority?',
+        options: ['Alcohol (–OH)', 'Carboxylic acid (–COOH)', 'Aldehyde (–CHO)'],
+        correctIndex: 1,
+        explanation: '–COOH sits above esters, amides, aldehydes, ketones, and alcohols.',
+        whyExplanation: 'Its combined carbonyl + hydroxyl reactivity defines its top priority.',
+      },
+    ],
+    commonMistakes: ['Numbering from the junior functional group end.'],
+    takeaways: ['Memorize the core seniority order.', 'Know the subordinate prefixes: hydroxy-, amino-, oxo-.'],
+  },
+  {
+    id: 'lesson-7-alcohols-carbonyls',
+    number: 7,
+    slug: 'alcohols-aldehydes-ketones',
+    topicId: 'alcohols_carbonyls',
+    title: 'Alcohols, Aldehydes and Ketones',
+    category: 'Functional Groups',
+    difficulty: 'Intermediate',
+    durationMinutes: 6,
+    xpReward: 85,
+    isFreePreview: false,
+    summary: 'Clearly tell apart –OH (–ol), terminal –CHO (–al), and internal C=O (–one).',
+    objectives: [
+      'Name primary, secondary, and tertiary alcohols with proper locants.',
+      'Distinguish terminal aldehydes (C-1 implicit) from internal ketones.',
+    ],
+    sections: [
+      {
+        heading: 'Alcohols (–OH → -ol)',
+        body: 'Replace the final “-e” with “-ol” and place the locant before “-ol” for 3+ carbons (e.g. propan-1-ol, propan-2-ol).',
+      },
+      {
+        heading: 'Aldehydes (–CHO → -al) vs Ketones (–CO– → -one)',
+        body: 'Aldehydes sit at the end of a chain—the carbonyl carbon is ALWAYS C-1, so never write “-1-al”. Ketones sit between two carbons and need a locant once the chain reaches 5+ carbons (e.g. pentan-2-one vs pentan-3-one).',
+      },
+    ],
+    keyRule: 'Alcohol = -ol • Terminal C=O (aldehyde) = -al (C-1 always) • Internal C=O (ketone) = -one.',
+    whyExplanation: 'One letter (-al vs -ol) changes the entire chemical class—precision in spelling matters on exams.',
+    misconception: 'Forgetting to include the aldehyde carbon (–CHO) inside the parent chain length.',
+    visualExample: {
+      condensed: 'CH₃–CH₂–C(=O)–CH₃',
+      iupacName: 'butanone (butan-2-one)',
+      caption: 'Internal C=O sandwiched between carbon atoms → ketone.',
+    },
+    workedExamples: [
+      {
+        title: 'Counting an aldehyde',
+        formula: 'CH₃–CH₂–CHO',
+        name: 'propanal',
+        steps: ['Count ALL carbons including –CHO: 3', 'Terminal C=O → aldehyde (-al)', 'Result: propanal'],
+        tip: 'Check handwriting carefully so “-al” does not look like “-ol”!',
+      },
+    ],
+    guidedActivity: {
+      prompt: 'Which suffix belongs to CH₃–CH₂–CHO?',
+      choices: [
+        { label: '-ol', isCorrect: false, feedback: '“-ol” is for –OH alcohols.' },
+        { label: '-al', isCorrect: true, feedback: 'Yes! –CHO is a terminal aldehyde.' },
+        { label: '-one', isCorrect: false, feedback: '“-one” is for internal ketones.' },
+      ],
+      hint: 'Is the carbonyl carbon at the very end of the chain?',
+    },
+    knowledgeChecks: [
+      {
+        question: 'What is the name of CH₃–CH₂–CH₂–OH?',
+        options: ['propan-1-ol', 'propan-2-ol', 'propanal'],
+        correctIndex: 0,
+        explanation: '–OH sits on the terminal C-1 of a 3-carbon chain.',
+        whyExplanation: 'Position 1 is lower than position 3.',
+      },
+    ],
+    commonMistakes: ['Writing “propan-1-al” instead of “propanal”.', 'Using common name “acetone” when asked for IUPAC “propanone”.'],
+    takeaways: ['Always count the carbonyl carbon in the parent chain.', 'One-letter endings matter: -ol, -al, -one.'],
+  },
+  {
+    id: 'lesson-8-acids-esters',
+    number: 8,
+    slug: 'carboxylic-acids-esters',
+    topicId: 'acids_esters',
+    title: 'Carboxylic Acids, Esters and Other Derivatives',
+    category: 'Functional Groups',
+    difficulty: 'Advanced',
+    durationMinutes: 6,
+    xpReward: 95,
+    isFreePreview: false,
+    summary: 'Name –COOH acids (–oic acid), fragrant esters (–oate), and primary amides (–amide) accurately.',
+    objectives: [
+      'Name branched carboxylic acids with –COOH locked at C-1.',
+      'Split esters across the single-bonded oxygen into [alkyl] [alkanoate].',
+    ],
+    sections: [
+      {
+        heading: 'Carboxylic acids (–COOH → -oic acid)',
+        body: 'Top priority in secondary-school chemistry. Written as two words ending in “acid”, with C-1 permanently at the carboxyl carbon (e.g. 3-methylbutanoic acid).',
+      },
+      {
+        heading: 'Esters (–COOR → [alkyl] [alkanoate])',
+        body: 'Split mentally across the single-bonded oxygen. First word = alkyl group attached to –O– (from the alcohol). Second word = acyl chain containing C=O ending in “-oate” (from the acid).',
+        callout: 'Watch out: CH₃COOCH₂CH₃ is ethyl ethanoate; CH₃CH₂COOCH₃ is methyl propanoate!',
+      },
+    ],
+    keyRule: 'Esters use two words: [alkyl on single-bonded O] + [C=O chain + -oate].',
+    whyExplanation: 'Naming the ester directly reflects the alcohol + carboxylic acid condensation reaction that forms it.',
+    misconception: 'Reading an ester left-to-right blindly and swapping the two word lengths.',
+    visualExample: {
+      condensed: 'CH₃–CH₂–COO–CH₂–CH₃',
+      iupacName: 'ethyl propanoate',
+      caption: 'Ethyl on –O– (right), 3-carbon propanoate containing C=O (left).',
+    },
+    workedExamples: [
+      {
+        title: 'Naming propyl ethanoate',
+        formula: 'CH₃–COO–CH₂–CH₂–CH₃',
+        name: 'propyl ethanoate',
+        steps: ['Group on –O–: –CH₂CH₂CH₃ → propyl', 'C=O side: CH₃C=O (2C) → ethanoate', 'Result: propyl ethanoate'],
+        tip: 'Always find the C=O carbon first—that side owns “-oate”.',
+      },
+    ],
+    guidedActivity: {
+      prompt: 'Which name corresponds to CH₃–COO–CH₃?',
+      choices: [
+        { label: 'methyl ethanoate', isCorrect: true, feedback: 'Correct! Methyl on –O– and 2C acyl ethanoate.' },
+        { label: 'ethyl methanoate', isCorrect: false, feedback: 'Check which side holds the C=O group!' },
+      ],
+      hint: 'Count carbons on the C=O side first.',
+    },
+    knowledgeChecks: [
+      {
+        question: 'Which carbon is numbered C-1 in 3-methylbutanoic acid?',
+        options: ['The –CH₃ carbon at the left', 'The –COOH carbon', 'The branched CH carbon'],
+        correctIndex: 1,
+        explanation: 'The carboxyl carbon is always C-1.',
+        whyExplanation: 'Terminal top-priority groups lock position 1 automatically.',
+      },
+    ],
+    commonMistakes: ['Swapping ester word order.', 'Writing redundant “1-oic acid”.'],
+    takeaways: ['Carboxyl carbon is always C-1.', 'Find C=O first when naming any ester.'],
+  },
+  {
+    id: 'lesson-9-halos-aromatics',
+    number: 9,
+    slug: 'haloalkanes-aromatic-compounds',
+    topicId: 'halos_aromatics',
+    title: 'Haloalkanes and Aromatic Compounds',
+    category: 'Functional Groups',
+    difficulty: 'Advanced',
+    durationMinutes: 6,
+    xpReward: 95,
+    isFreePreview: false,
+    summary: 'Treat halogens strictly as prefixes and master mono- and disubstituted benzene rings.',
+    objectives: [
+      'Name haloalkanes using fluoro-, chloro-, bromo-, iodo- prefixes.',
+      'Number disubstituted benzene rings and match 1,2/1,3/1,4 to ortho/meta/para.',
+    ],
+    sections: [
+      {
+        heading: 'Haloalkanes',
+        body: 'Halogens are ALWAYS prefixes (never suffixes!). Alphabetical order: bromo < chloro < fluoro < iodo. Remember to still pick numbering direction by lowest locant set first.',
+      },
+      {
+        heading: 'Benzene and aromatic rings',
+        body: 'A 6-carbon planar delocalized ring is named “benzene”. Disubstituted positions: 1,2- = ortho (o-) • 1,3- = meta (m-) • 1,4- = para (p-). Common retained names include toluene (methylbenzene), phenol, aniline, and benzoic acid.',
+      },
+    ],
+    keyRule: 'Halogens are alphabetical prefixes. On benzene, 1,2 = ortho, 1,3 = meta, 1,4 = para.',
+    whyExplanation: 'Resonance delocalization gives benzene distinct chemistry from saturated cyclohexane.',
+    misconception: 'Writing “1-chloro-3-bromobutane” instead of “3-bromo-1-chlorobutane”.',
+    visualExample: {
+      condensed: 'C₆H₄(Cl)(CH₃) [1,4-]',
+      iupacName: '1-chloro-4-methylbenzene',
+      caption: 'Para (1,4-) disubstituted benzene with alphabetical prefix ordering.',
+    },
+    workedExamples: [
+      {
+        title: 'Two different halogens',
+        formula: 'CH₃–CH(Br)–CH₂–CH₂–Cl',
+        name: '3-bromo-1-chlorobutane',
+        steps: ['Lowest locants: (1,3) beats (2,4)', 'Sort alphabetically: bromo before chloro', 'Assemble: 3-bromo-1-chlorobutane'],
+        tip: 'B comes before C even if C got number 1!',
+      },
+    ],
+    guidedActivity: {
+      prompt: 'Which traditional term corresponds to 1,3-dichlorobenzene?',
+      choices: [
+        { label: 'ortho (o-)', isCorrect: false, feedback: 'ortho is 1,2- (adjacent carbons).' },
+        { label: 'meta (m-)', isCorrect: true, feedback: 'Correct! 1,3- is meta.' },
+        { label: 'para (p-)', isCorrect: false, feedback: 'para is 1,4- (opposite carbons).' },
+      ],
+      hint: 'Count o-m-p clockwise: 1,2 • 1,3 • 1,4.',
+    },
+    knowledgeChecks: [
+      {
+        question: 'Which name is CORRECT for a benzene ring with –Cl at C-1 and –CH₃ at C-4?',
+        options: ['1-chloro-4-methylbenzene', '4-chloro-1-methylcyclohexane', '1,4-chloromethylbenzene'],
+        correctIndex: 0,
+        explanation: 'Alphabetize substituents around “benzene”: chloro before methyl.',
+        whyExplanation: 'Cyclohexane is saturated and lacks aromatic delocalization.',
+      },
+    ],
+    commonMistakes: ['Using “cyclohexane” for an aromatic benzene ring.', 'Confusing phenyl (–C₆H₅) with phenol (C₆H₅OH).'],
+    takeaways: ['Halogens never alter the suffix.', '1,2 = ortho, 1,3 = meta, 1,4 = para.'],
+  },
+  {
+    id: 'lesson-10-multiple-bonds',
+    number: 10,
+    slug: 'multiple-bonds-complex-naming',
+    topicId: 'multiple_bonds',
+    title: 'Multiple Bonds and Complex Naming',
+    category: 'Advanced',
+    difficulty: 'Advanced',
+    durationMinutes: 6,
+    xpReward: 100,
+    isFreePreview: false,
+    summary: 'Handle alkenes (–ene), alkynes (–yne), dienes, and multiple-bond numbering priority.',
+    objectives: [
+      'Include double and triple bonds in the chosen parent chain.',
+      'Assign lowest locants to multiple bonds ahead of alkyl branches.',
+      'Check conditions for cis/trans and E/Z geometrical isomerism.',
+    ],
+    sections: [
+      {
+        heading: 'Include the multiple bond!',
+        body: 'Even if an all-single-bond path contains more carbons, the parent chain MUST contain the C=C or C≡C bond so the ending accurately reflects the unsaturation.',
+      },
+      {
+        heading: 'Placing the locant cleanly',
+        body: 'Use the LOWER carbon number of the multiple bond directly before the suffix: e.g. pent-2-ene (between C-2 and C-3). For two double bonds, keep “a”: buta-1,3-diene.',
+      },
+    ],
+    keyRule: 'Multiple bonds receive numbering priority over alkyl branches and halogens.',
+    whyExplanation: 'Pi bonds are reactive functional centers that define addition reactions.',
+    misconception: 'Giving a methyl group C-2 even if that pushes the double bond to C-3.',
+    visualExample: {
+      condensed: 'CH₃–CH=CH–CH(CH₃)–CH₃',
+      iupacName: '4-methylpent-2-ene',
+      caption: 'Double bond C-2 beats methyl C-2.',
+    },
+    workedExamples: [
+      {
+        title: 'Terminal alkyne with branch',
+        formula: 'CH≡C–CH(CH₃)–CH₂–CH₃',
+        name: '3-methylpent-1-yne',
+        steps: ['Chain with triple bond: 5C (pent-)', 'Number from triple bond end (C-1)', 'Methyl at C-3 → 3-methylpent-1-yne'],
+        tip: 'Always write the lower number of the two bonded carbons.',
+      },
+    ],
+    guidedActivity: {
+      prompt: 'For CH₃–CH=CH–CH₃, which number locates the double bond?',
+      choices: [
+        { label: '2 (but-2-ene)', isCorrect: true, feedback: 'Correct! Between C-2 and C-3, always pick the lower number (2).' },
+        { label: '3 (but-3-ene)', isCorrect: false, feedback: 'Never choose the higher carbon number of the bond.' },
+      ],
+      hint: 'Pick the smaller of the two carbon numbers sharing the bond.',
+    },
+    knowledgeChecks: [
+      {
+        question: 'Which name follows IUPAC 2013 format for a 4-carbon chain with a double bond starting at C-1?',
+        options: ['but-1-ene', 'but-4-ene', '1-methylpropene'],
+        correctIndex: 0,
+        explanation: 'Locant 1 sits right before “-ene”: but-1-ene.',
+        whyExplanation: 'Modern IUPAC places locants directly before the suffix they locate.',
+      },
+    ],
+    commonMistakes: ['Choosing the higher carbon number of a C=C bond.', 'Forgetting “a” in dienes like buta-1,3-diene.'],
+    takeaways: ['Multiple bonds outrank alkyl branches.', 'Use “-ene” for C=C and “-yne” for C≡C.'],
+  },
+  {
+    id: 'lesson-11-together',
+    number: 11,
+    slug: 'putting-everything-together',
+    topicId: 'putting_together',
+    title: 'Putting Everything Together',
+    category: 'Advanced',
+    difficulty: 'Challenge',
+    durationMinutes: 8,
+    xpReward: 120,
+    isFreePreview: false,
+    summary: 'Apply the full 7-step workflow on exam-level molecules combining priority, numbering, prefixes, and isomer checks.',
+    objectives: [
+      'Execute all 7 IUPAC steps confidently without shortcuts.',
+      'Catch common JAMB, WAEC, NECO, and IJMB naming traps.',
+      'Connect systematic names to structural and stereochemical isomerism.',
+    ],
+    sections: [
+      {
+        heading: 'Your 7-step checklist',
+        body: '1. Find principal functional group → 2. Select parent structure → 3. Number by priority & lowest locants → 4. Identify substituents & demoted groups → 5. Sort prefixes alphabetically (ignore di/tri) → 6. Set infix & suffix → 7. Assemble with exact punctuation.',
+      },
+      {
+        heading: 'Know your scope boundaries',
+        body: 'Once you master acyclic, cyclic, aromatic, and polyfunctional naming, advanced molecules add stereochemical descriptors (E/Z, R/S) and Von Baeyer bridged ring systems. Practice those carefully in our Isomer Explorer and Exam Simulator.',
+      },
+    ],
+    keyRule: 'Verify every answer by drawing the molecule back from your name—if it matches, you nailed it!',
+    whyExplanation: 'Reverse-checking (Name → Structure) catches almost every numbering, punctuation, or word-order error before submission.',
+    misconception: 'Stopping once a name “sounds familiar” instead of checking all 7 steps.',
+    visualExample: {
+      condensed: 'CH₃–CH(OH)–CH₂–COOH',
+      iupacName: '3-hydroxybutanoic acid',
+      caption: 'Combines seniority, locked C-1 numbering, demoted prefix, and exact spacing.',
+    },
+    workedExamples: [
+      {
+        title: 'Reverse-check test',
+        formula: '3-bromo-1-chlorobutane',
+        name: '3-bromo-1-chlorobutane',
+        steps: ['Draw 4 carbons: C1–C2–C3–C4', 'Place –Cl on C-1, –Br on C-3', 'Verify lowest locants: (1,3) beats (2,4)', 'Verify alphabetical: bromo before chloro'],
+        tip: 'Use this reverse-check on every hard exam question!',
+      },
+    ],
+    guidedActivity: {
+      prompt: 'What is the single best way to double-check your final IUPAC name on an exam?',
+      choices: [
+        { label: 'Sketch the structure back from your name and compare', isCorrect: true, feedback: 'YES! Reverse-checking catches almost every mistake immediately.' },
+        { label: 'Pick the longest option', isCorrect: false, feedback: 'Length never guarantees accuracy.' },
+      ],
+      hint: 'Think: can you rebuild the exact drawing from your words?',
+    },
+    knowledgeChecks: [
+      {
+        question: 'In 3-hydroxybutanoic acid, which rule demoted –OH to “hydroxy-”?',
+        options: ['Alphabetical order', 'Lowest locant rule', 'Functional group seniority'],
+        correctIndex: 2,
+        explanation: '–COOH outranks –OH in IUPAC seniority.',
+        whyExplanation: 'Only one principal suffix is allowed per compound name.',
+      },
+    ],
+    commonMistakes: ['Skipping step 3 (testing both numbering directions).', 'Missing ester/acid spaces or adding extra spaces inside alkane names.'],
+    takeaways: ['You now have a repeatable system—not memorized guesses.', 'Jump into the Naming Engine and Timed Exam Simulator to lock it in!'],
+  },
 ];
