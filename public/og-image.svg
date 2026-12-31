@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#101521" />
+      <stop offset="60%" stop-color="#252D50" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7967FF" />
+      <stop offset="100%" stop-color="#53D8E8" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="1010" cy="180" r="140" fill="#7967FF" opacity="0.14" />
+  <circle cx="1080" cy="460" r="110" fill="#53D8E8" opacity="0.12" />
+  <rect x="72" y="68" width="60" height="60" rx="16" fill="url(#badge)" />
+  <text x="102" y="109" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="800">C</text>
+  <text x="152" y="106" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="800">Chemistry Made Easy</text>
+  <text x="72" y="250" fill="#ffffff" font-family="sans-serif" font-size="56" font-weight="800">Stop memorising names.</text>
+  <text x="72" y="320" fill="#53D8E8" font-family="sans-serif" font-size="56" font-weight="800">Learn how to build them.</text>
+  <text x="72" y="405" fill="#cbd5e1" font-family="sans-serif" font-size="26">Interactive IUPAC Naming Engine, 11 Guided Lessons, Visual Isomers</text>
+  <text x="72" y="444" fill="#cbd5e1" font-family="sans-serif" font-size="26">&amp; Exam Practice for JAMB, WAEC, NECO &amp; IJMB.</text>
+  <text x="72" y="555" fill="#a5b4fc" font-family="sans-serif" font-size="20" font-weight="600">chemistry-agent-uze2.vercel.app</text>
+</svg>

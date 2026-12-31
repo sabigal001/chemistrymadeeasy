@@ -1,0 +1,18 @@
+# Chemistry Made Easy
+
+> Interactive Organic Chemistry Naming Coach — stop memorising organic chemistry names, learn how to build them step by step.
+
+## Summary
+Chemistry Made Easy is an interactive EdTech platform built for secondary-school students, JAMB, WAEC, NECO, and IJMB candidates. It teaches IUPAC nomenclature visually through a 7-step interactive naming engine, 11 structured lessons, a visual isomer explorer, timed exam practice, contextual "Why?" explanations, and a personal mistake notebook.
+
+## Primary URLs
+- [Home](https://chemistry-agent-uze2.vercel.app/): Interactive molecular hero, learning method, naming blueprint (`2-methylbutan-1-ol`), and feature showcase.
+- [Student Dashboard](https://chemistry-agent-uze2.vercel.app/learn): Learning path, streak, accuracy, daily challenge, and recent activity.
+- [Interactive Naming Engine](https://chemistry-agent-uze2.vercel.app/learn/naming-engine): Step-by-step IUPAC nomenclature builder with SVG molecule visualization and contextual "Why?" explanations.
+- [Lessons](https://chemistry-agent-uze2.vercel.app/learn/lessons): 11 structured lessons from carbon chains and parent roots to functional group priority and aromatic compounds.
+- [Visual Isomer Explorer](https://chemistry-agent-uze2.vercel.app/learn/isomers): Chain, position, functional group, geometrical, and optical isomer comparisons.
+- [Exam Practice](https://chemistry-agent-uze2.vercel.app/learn/exams): JAMB, WAEC, NECO, and IJMB practice with timed mode and mistake notebook.
+- [Pricing](https://chemistry-agent-uze2.vercel.app/pricing): Free and Pro plan comparison.
+
+## Technical Details
+- Stack: React 19, TypeScript, Vite, Tailwind CSS, GSAP, ScrollTrigger, Lenis, local-first storage, PWA Service Worker.
